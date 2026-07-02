@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Processo Comercial · Maturidade</title>
+<link href="../../assets/logos/b2donto-symbol-original.png" rel="icon" type="image/png"/>
+<link href="../../colors_and_type.css" rel="stylesheet"/>
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+  deck-stage > section{
+    position: relative; color: var(--fg-1); font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+  :root{ --alert:#FF2D55; --alert-soft:rgba(255,45,85,0.08); --alert-line:rgba(255,45,85,0.65); }
+  .topbar{ position:absolute; left:0; right:0; top:0; height:4px; background:var(--b2d-cyan); z-index:4; }
+  .header{ position:absolute; left:96px; top:60px; right:96px; z-index:2; }
+  .header h1{ font-size:56px; font-weight:800; line-height:1.08; letter-spacing:-0.02em; color:#fff; margin:0 0 12px; }
+  .header .underline{ width:84px; height:4px; background:var(--b2d-cyan); border-radius:2px; margin-bottom:10px; }
+  .header .sub{ font-size:22px; color:var(--fg-2); line-height:1.5; max-width:1260px; }
+
+  .grid{ position:absolute; left:64px; right:64px; top:252px; bottom:92px;
+         display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:1fr; align-content:center; gap:38px 34px; }
+  .card{ border:1px solid var(--b2d-line-strong); border-radius:16px; background:rgba(255,255,255,0.02);
+         padding:28px 28px; position:relative; display:flex; flex-direction:column; gap:8px; min-height:312px; }
+  .num{ position:absolute; top:-15px; left:24px; width:30px; height:30px; border-radius:50%;
+        background:var(--b2d-deep-navy); border:1px solid var(--b2d-line-strong);
+        display:flex; align-items:center; justify-content:center;
+        font-size:14px; font-weight:800; color:var(--fg-2); }
+  .sig{ position:absolute; top:-15px; right:18px; width:30px; height:30px; }
+  .sig svg{ width:30px; height:30px; display:block; }
+  .sig-warn svg{ filter: drop-shadow(0 0 6px rgba(255,45,85,0.85)); }
+  .sig-warn, .sig-ok{ display:none; }
+  .warn .sig-warn{ display:block; } .ok .sig-ok{ display:block; }
+
+  .lbl{ font-size:17px; letter-spacing:0.10em; text-transform:uppercase; color:var(--fg-3); margin-top:6px; }
+  .val{ font-size:24px; font-weight:800; color:#fff; line-height:1.15; }
+  .obs{ font-size:20.5px; color:var(--fg-2); line-height:1.5; margin-top:6px; }
+  .melhoria{ font-size:19.5px; color:var(--b2d-cyan); line-height:1.45; margin-top:14px; padding-top:12px;
+             border-top:1px solid rgba(255,255,255,0.08); }
+  .melhoria::before{ content:"↗ "; font-weight:800; }
+
+  .card.ok{ border-color:rgba(0,225,195,0.32); }
+  .card.warn{ border-color:var(--alert-line); border-width:1.6px; background:var(--alert-soft); }
+  .card.warn .lbl{ color:#FF6B85; }
+
+  .footer{ position:absolute; left:96px; right:96px; bottom:36px; display:flex; align-items:center; justify-content:space-between; z-index:3; }
+  .footer .left{ display:flex; align-items:center; gap:16px; font-size:13px; color:var(--fg-2); }
+  .footer .wm .b2{ font-weight:800; color:#fff; } .footer .wm .donto{ font-weight:300; }
+  .footer .left .sep, .footer .left .meta{ color:var(--fg-3); }
+  .footer .page{ font-family:var(--font-mono); font-size:13px; font-weight:700; letter-spacing:0.20em; color:var(--fg-3); }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+<section class="slide" data-screen-label="Processo Comercial · Maturidade">
+<div class="topbar"></div>
+<div class="header">
+<h1>Processo Comercial · Maturidade</h1>
+<div class="underline"></div>
+<div class="sub">O quanto seu processo de vendas está estruturado pra aproveitar cada lead, onde está o potencial que hoje fica na mesa.</div>
+</div>
+<div class="grid">
+<div class="card warn" data-field="com_social">
+<div class="num">1</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Social selling</div>
+<div class="val">Não faz</div>
+<div class="obs">Não prospecta ativamente, perde demanda morna.</div>
+<div class="melhoria">Implementar social selling pra ativar quem já segue mas não chama.</div>
+</div>
+<div class="card warn" data-field="com_etiqueta">
+<div class="num">2</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Etiquetagem &amp; CRM</div>
+<div class="val">Não</div>
+<div class="obs">Sem etiquetagem: os leads se misturam e se perdem.</div>
+<div class="melhoria">Implementar um CRM simples com etapas pra organizar e cobrar o funil.</div>
+</div>
+<div class="card warn" data-field="com_followup">
+<div class="num">3</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Follow-up · quem sumiu</div>
+<div class="val">Não faz</div>
+<div class="obs">Quem para de responder é perdido, sem retorno.</div>
+<div class="melhoria">Implementar follow-up cadenciado pra recuperar lead que esfriou.</div>
+</div>
+<div class="card warn" data-field="com_cadencia">
+<div class="num">4</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Cadência · compareceu</div>
+<div class="val">Não tem</div>
+<div class="obs">Quem compareceu e não fechou não é retomado.</div>
+<div class="melhoria">Criar follow-up pós-avaliação: maior chance de fechar é logo após a consulta.</div>
+</div>
+<div class="card warn" data-field="com_lembretes">
+<div class="num">5</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Lembretes de consulta</div>
+<div class="val">Só no dia</div>
+<div class="obs">Lembrete só no dia: muita gente já esqueceu ou se programou.</div>
+<div class="melhoria">Lembrar 2 dias antes, 1 dia antes e no dia, de preferência por ligação.</div>
+</div>
+<div class="card warn" data-field="com_indicacao">
+<div class="num">6</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Indicação &amp; base</div>
+<div class="val">Não roda</div>
+<div class="obs">Base de pacientes subaproveitada, sem campanha de indicação.</div>
+<div class="melhoria">Montar campanha de indicação: o paciente satisfeito é a fonte mais barata de novos.</div>
+</div>
+</div>
+<div class="footer">
+<div class="left"><span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span><span class="sep">·</span><span class="meta">Aceleradora comercial · 16 · Maio · 2026</span></div>
+<div class="page">PROCESSO COMERCIAL</div>
+</div>
+</section>
+</deck-stage>
+</body>
+</html>

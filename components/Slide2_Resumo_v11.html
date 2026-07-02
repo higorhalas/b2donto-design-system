@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 02 · Resumo Inicial do Cliente · v11</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-black-hole);
+  }
+
+  /* Top cyan accent strip */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .title{
+    position: absolute;
+    left: 82px; top: 56px;
+    font-size: 36px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0;
+    z-index: 2;
+  }
+  .underline{
+    position: absolute;
+    left: 82px; top: 116px;
+    width: 86px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  /* Card grid 2x2 */
+  .grid{
+    position: absolute;
+    left: 82px; right: 47px;
+    top: 156px; bottom: 84px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 32px;
+  }
+
+  /* Card */
+  .card{
+    background: var(--b2d-deep-navy);
+    border: 1.5px solid rgba(0,225,195,0.55);
+    border-radius: 14px;
+    padding: 28px 32px;
+    position: relative;
+    display: flex; flex-direction: column;
+    box-shadow: 0 8px 30px -16px rgba(0,0,0,0.5);
+  }
+
+  /* Card header — circle + title */
+  .card .head{
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 20px;
+  }
+  .card .num{
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    border: 1.8px solid var(--b2d-cyan);
+    background: var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--b2d-cyan);
+    font-size: 34px; font-weight: 400;
+    flex-shrink: 0;
+  }
+  .card .head .name{
+    font-size: 27px; font-weight: 700;
+    color: #E8EAF5;
+    letter-spacing: 0.005em;
+  }
+
+  /* Separator under header */
+  .card .sep{
+    height: 1px;
+    background: var(--b2d-navy-lift);
+    margin-bottom: 18px;
+  }
+
+  /* Rows */
+  .rows{
+    display: grid;
+    grid-template-columns: 220px 1fr 28px;
+    column-gap: 18px;
+    row-gap: 22px;
+    align-items: center;
+  }
+  .rows .lbl{
+    font-size: 16px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--b2d-dim-grey);
+    text-transform: uppercase;
+  }
+  .rows .val{
+    font-size: 23px; font-weight: 400;
+    color: #E8EAF5;
+    line-height: 1.3;
+  }
+  .rows .val.bold{
+    font-weight: 700;
+  }
+  .rows .alert{
+    display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    line-height: 1;
+  }
+  .rows .alert svg{ width: 28px; height: 28px; display: block; }
+  .rows .alert.empty{ /* placeholder column, keep grid alignment */ }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 82px; right: 47px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .left{ display: flex; align-items: center; gap: 0; }
+  .footer .wm .b2{ font-weight: 700; color: #fff; }
+  .footer .wm .donto{ font-weight: 400; color: #fff; }
+  .footer .sep{ color: var(--fg-2); padding: 0 8px; }
+  .footer .pipe{ color: var(--fg-3); padding: 0 12px; }
+  .footer .page{
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--b2d-dim-grey);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="02 Resumo Inicial do Cliente">
+    <div class="topbar"></div>
+
+    <h1 class="title">Resumo Inicial do Cliente</h1>
+    <div class="underline"></div>
+
+    <div class="grid">
+
+      <!-- ===== CARD 1 · Sobre o Negócio ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">01</div>
+          <div class="name">Sobre o Negócio</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">FOCO</div>
+          <div class="val">Facetas de resina e Implantes</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">TICKET MÉDIO</div>
+          <div class="val">R$5k (resina) · R$15k (implante)</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">ATUAÇÃO</div>
+          <div class="val">+22 anos em Reabilitação Oral</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">CANAIS</div>
+          <div class="val">Instagram + Google Ads (anterior)</div>
+          <div class="alert empty"></div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 2 · Atendimento Comercial ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">02</div>
+          <div class="name">Atendimento Comercial</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">QUEM ATENDE</div>
+          <div class="val">Secretária — comissão R$15/agend.</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">COMPARECIMENTO</div>
+          <div class="val bold">4 a cada 10 (40%)</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+
+          <div class="lbl">FOLLOW-UP</div>
+          <div class="val bold">Não faz</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+
+          <div class="lbl">SOCIAL SELLING</div>
+          <div class="val bold">Não sabe o que é</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 3 · Público e Posicionamento ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">03</div>
+          <div class="name">Público e Posicionamento</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">LOCALIZAÇÃO</div>
+          <div class="val">Curitiba — Novo Mundo</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">PACIENTE IDEAL</div>
+          <div class="val">Pessoas em busca de reabilitação oral</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">POSICIONAMENTO</div>
+          <div class="val">Intermediário / Premium</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">DIFERENCIAIS</div>
+          <div class="val">+22 anos de experiência · reabilitação oral</div>
+          <div class="alert empty"></div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 4 · Metas e Histórico ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">04</div>
+          <div class="name">Metas e Histórico</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">FATURAMENTO ATUAL</div>
+          <div class="val">R$20k–50k / mês</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">META 6M</div>
+          <div class="val">R$100k / mês</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">AGÊNCIA ANTERIOR</div>
+          <div class="val bold">Insatisfeito com resultados</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+
+          <div class="lbl">REMARKETING</div>
+          <div class="val">Sem lista de pacientes</div>
+          <div class="alert empty"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span>Aceleradora comercial</span>
+        <span class="pipe">|</span>
+        <span>Maio · 2026</span>
+      </div>
+      <div class="page">02 / 12</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:240px}
+  .row{display:grid; grid-template-columns: 1.6fr 1fr 0.56fr; gap:14px; align-items:flex-end}
+  .frame{
+    border:1px solid var(--b2d-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #050922;
+  }
+  .frame img{display:block; width:100%; height: auto}
+  .meta{margin-top:8px; display:flex; justify-content:space-between; align-items:center}
+  .nm{font-size:11px; color:#fff; font-weight:600}
+  .px{font-family: var(--font-mono); font-size:10px; color:var(--fg-3); letter-spacing:0.06em}
+  .ratio{position:absolute}
+  .col{display:flex; flex-direction:column}
+  .lbl{font-size:10px; color:var(--fg-3); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:10px}
+</style></head><body>
+<div class="stage">
+  <div class="lbl">Backgrounds · navy master @ 4 aspect ratios</div>
+  <div class="row">
+    <div class="col">
+      <div class="frame" style="aspect-ratio:16/9; background:url('../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover"></div>
+      <div class="meta"><span class="nm">16:9 · slide</span><span class="px">1920×1080</span></div>
+    </div>
+    <div class="col">
+      <div class="frame" style="aspect-ratio:1/1; background:url('../assets/backgrounds/bg-navy-1080x1080.jpg') center/cover"></div>
+      <div class="meta"><span class="nm">1:1 · IG feed</span><span class="px">1080×1080</span></div>
+    </div>
+    <div class="col">
+      <div class="frame" style="aspect-ratio:9/16; background:url('../assets/backgrounds/bg-navy-1080x1920.jpg') center/cover"></div>
+      <div class="meta"><span class="nm">9:16 · reels</span><span class="px">1080×1920</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

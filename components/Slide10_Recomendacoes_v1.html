@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 10 · Recomendações Estratégicas · v1</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Timeline ribbon above the columns */
+  .timeline{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 220px;
+    height: 88px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    z-index: 3;
+  }
+  .timeline .rail{
+    position: absolute;
+    left: calc(100%/6); right: calc(100%/6);
+    top: 50%; height: 2px;
+    background: linear-gradient(90deg, #FF7090 0%, #FF7090 33%, #FFB45C 50%, #00E1C3 67%, #00E1C3 100%);
+    opacity: 0.5;
+  }
+  .timeline .station{
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    z-index: 2;
+  }
+  .timeline .node{
+    position: relative;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--b2d-deep-navy);
+    border: 3px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+    color: var(--accent);
+    box-shadow: 0 0 24px var(--accent);
+  }
+  .timeline .node::after{
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    opacity: 0.35;
+  }
+  .timeline .arrow{
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px;
+    z-index: 4;
+  }
+  .timeline .arrow.a1{ left: calc(100%/3 - 11px); color: #FFB45C; }
+  .timeline .arrow.a2{ left: calc(200%/3 - 11px); color: #00E1C3; }
+  .timeline .arrow svg{ width: 100%; height: 100%; }
+
+  /* Grid */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 332px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+  }
+
+  /* Column */
+  .col{
+    position: relative;
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line);
+    border-radius: 16px;
+    overflow: visible;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .col::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--accent);
+  }
+
+  .col.urgent{ --accent: #FF7090; --accent-soft: rgba(255,112,144,0.12); --accent-line: rgba(255,112,144,0.30); }
+  .col.important{ --accent: #FFB45C; --accent-soft: rgba(255,180,92,0.12); --accent-line: rgba(255,180,92,0.30); }
+  .col.growth{ --accent: #00E1C3; --accent-soft: rgba(0,225,195,0.12); --accent-line: rgba(0,225,195,0.30); }
+
+  .col .head{
+    padding: 18px 28px 16px 34px;
+    border-bottom: 1px solid var(--b2d-line);
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+  }
+  .col .head .pill{
+    font-size: 24px; font-weight: 800;
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .col .head .when{
+    font-size: 16px; font-weight: 500;
+    color: var(--fg-2);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+  }
+  /* hide the inline dot, the timeline node handles it */
+  .col .head .dot{ display: none; }
+
+  /* Items list */
+  .col .list{
+    flex: 1;
+    padding: 14px 22px 22px 28px;
+    display: flex; flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .col .item{
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 12px;
+    align-items: start;
+    padding: 6px 0;
+  }
+  .col .item .n{
+    font-size: 24px; font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1.6px var(--accent);
+    line-height: 1.05;
+    text-align: right;
+  }
+  .col .item .t{
+    font-size: 17px; font-weight: 500;
+    color: #E8EAF5;
+    line-height: 1.4;
+  }
+  .col .item .t b{ color: #fff; font-weight: 800; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="10 Recomendações Estratégicas">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Recomendações Estratégicas</h1>
+      <div class="underline"></div>
+      <div class="sub">Priorização das ações por urgência e impacto — o que destravar primeiro, o que vem depois e o que sustenta o crescimento</div>
+    </div>
+
+    <div class="timeline">
+      <div class="rail"></div>
+      <div class="arrow a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="arrow a2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="station" style="--accent:#FF7090">
+        <div class="node">01</div>
+      </div>
+      <div class="station" style="--accent:#FFB45C">
+        <div class="node">02</div>
+      </div>
+      <div class="station" style="--accent:#00E1C3">
+        <div class="node">03</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- ===== URGENTE ===== -->
+      <div class="col urgent">
+        <div class="head">
+          <div class="pill"><span class="dot"></span>URGENTE</div>
+          <div class="when">O quanto antes</div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="n">01</div><div class="t"><b>Criar Página Comercial no Facebook</b> — sem ela não roda Meta Ads</div></div>
+          <div class="item"><div class="n">02</div><div class="t">Trocar link da bio para WhatsApp direto (remover Linktree)</div></div>
+          <div class="item"><div class="n">03</div><div class="t">Reescrever bio com CTA claro de conversão</div></div>
+          <div class="item"><div class="n">04</div><div class="t">Criar destaques estratégicos: Resultados, Depoimentos, Sobre, Agende</div></div>
+          <div class="item"><div class="n">05</div><div class="t">Gravar 3 depoimentos em vídeo de pacientes</div></div>
+          <div class="item"><div class="n">06</div><div class="t">Implementar confirmação de consulta — reduzir no-show de 60%</div></div>
+        </div>
+      </div>
+
+      <!-- ===== IMPORTANTE ===== -->
+      <div class="col important">
+        <div class="head">
+          <div class="pill"><span class="dot"></span>IMPORTANTE</div>
+          <div class="when">Próximas semanas</div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="n">01</div><div class="t">Produzir antes/depois com rosto completo (não só afastador)</div></div>
+          <div class="item"><div class="n">02</div><div class="t">Criar capas personalizadas para os Reels</div></div>
+          <div class="item"><div class="n">03</div><div class="t">Implementar recontato com leads frios — follow-up 24/48/72h</div></div>
+          <div class="item"><div class="n">04</div><div class="t">Treinar secretária em script de atendimento para leads de anúncio</div></div>
+          <div class="item"><div class="n">05</div><div class="t">Implementar rotina semanal de stories — bastidores + casos</div></div>
+        </div>
+      </div>
+
+      <!-- ===== CRESCIMENTO ===== -->
+      <div class="col growth">
+        <div class="head">
+          <div class="pill"><span class="dot"></span>CRESCIMENTO</div>
+          <div class="when">Evolução contínua</div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="n">01</div><div class="t">Aprender e aplicar social selling</div></div>
+          <div class="item"><div class="n">02</div><div class="t">Criar site com página de procedimentos + WhatsApp</div></div>
+          <div class="item"><div class="n">03</div><div class="t">Solicitar avaliações no Google após cada procedimento</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">10 / 12</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

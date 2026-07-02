@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 09 · Benchmark · Concorrentes · v1</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header --------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Table ---------------------------------------------- */
+  .tableWrap{
+    position: absolute;
+    left: 96px;
+    right: 540px;
+    top: 210px;
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .row{
+    display: grid;
+    grid-template-columns: 230px repeat(4, 1fr);
+    align-items: center;
+  }
+  .cell{
+    padding: 11px 14px;
+    border-right: 1px solid var(--b2d-line);
+    font-size: 20px;
+    color: var(--fg-2);
+    line-height: 1.25;
+    min-height: 62px;
+    display: flex; align-items: center;
+    white-space: nowrap;
+  }
+  .cell:last-child{ border-right: none; }
+
+  /* Header row */
+  .row.head{
+    background: linear-gradient(180deg, rgba(0,225,195,0.10), rgba(0,225,195,0.02));
+    border-bottom: 1px solid rgba(0,225,195,0.3);
+  }
+  .row.head .cell{
+    padding: 14px 14px;
+    min-height: 72px;
+    font-weight: 700;
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .row.head .cell.crit{
+    color: var(--b2d-cool-grey);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .row.head .handle{ display: block; font-size: 16px; line-height: 1.2; }
+  .row.head .tag{
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 10px; font-weight: 600;
+    color: var(--b2d-cool-grey);
+    letter-spacing: 0.05em;
+  }
+  .row.head .cell.client .handle{ color: var(--b2d-cyan); }
+  .row.head .cell.client .tag{ color: var(--b2d-cyan); opacity: 0.75; }
+
+  /* Body rows */
+  .row.body:nth-child(odd){
+    background: rgba(255,255,255,0.018);
+  }
+  .row.body{
+    border-bottom: 1px solid var(--b2d-line);
+  }
+  .row.body:last-child{ border-bottom: none; }
+  .row.body .cell:first-child{
+    font-weight: 700;
+    color: #E8EAF5;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .row.body .cell.client{
+    background: rgba(0,225,195,0.04);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* status flags inside cells */
+  .ok{ color: var(--b2d-cyan); font-weight: 700; }
+  .no{ color: #FF7090; font-weight: 700; }
+  .meh{ color: #FFB45C; font-weight: 700; }
+
+  /* Trend arrows on competitor cells */
+  .trend{
+    display: inline-flex; align-items: center;
+    margin-left: 8px;
+    font-size: 13px; font-weight: 800;
+    line-height: 1;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .trend.up{ color: #FF7090; background: rgba(255,112,144,0.14); }
+  .trend.up::before{ content: '▲'; font-size: 10px; margin-right: 3px; }
+  .trend.upx2{ color: #FF7090; background: rgba(255,112,144,0.18); }
+  .trend.upx2::before{ content: '▲▲'; font-size: 9px; margin-right: 3px; letter-spacing: -1px; }
+  .trend.eq{ color: var(--fg-3); background: rgba(255,255,255,0.04); }
+  .trend.eq::before{ content: '—'; font-size: 11px; margin-right: 0; font-weight: 900; }
+
+  /* -- Resumo box (lateral) -------------------------------- */
+  .resumo{
+    position: absolute;
+    right: 96px;
+    top: 210px;
+    bottom: 90px;
+    width: 420px;
+    background: linear-gradient(180deg, rgba(0,225,195,0.10), rgba(0,225,195,0.02));
+    border: 1px solid rgba(0,225,195,0.32);
+    border-radius: 16px;
+    padding: 28px 28px;
+    z-index: 2;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .resumo::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 28px; bottom: 28px;
+    width: 5px;
+    background: var(--b2d-cyan);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 14px rgba(0,225,195,0.5);
+  }
+  .resumo .lbl{
+    font-size: 15px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .resumo .lbl::before{
+    content: '';
+    display: inline-block;
+    width: 24px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(0,225,195,0.6);
+  }
+  .resumo .txt{
+    font-size: 22px; color: var(--fg-1); line-height: 1.5;
+  }
+  .resumo .txt b{ color: var(--b2d-cyan); font-weight: 700; }
+  .resumo .takeaway{
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(0,225,195,0.20);
+    font-size: 18px; color: var(--fg-1);
+    line-height: 1.5;
+  }
+  .resumo .takeaway b{ color: #fff; }
+  .resumo .txt b{ color: #fff; font-weight: 700; }
+
+  /* -- Footer --------------------------------------------- */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="09 Benchmark · Concorrentes">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Benchmark · Concorrentes diretos</h1>
+      <div class="underline"></div>
+      <div class="sub">Comparativo da clínica vs. três referências do segmento — volume, qualidade e prova social</div>
+    </div>
+
+    <div class="tableWrap">
+      <div class="row head">
+        <div class="cell crit">Critério</div>
+        <div class="cell client"><div><span class="handle">Dr. Cristiano</span><span class="tag">Cliente</span></div></div>
+        <div class="cell"><div><span class="handle">@odesclean_odontologia</span><span class="tag">Concorrente</span></div></div>
+        <div class="cell"><div><span class="handle">@draevelineleite</span><span class="tag">Concorrente · referência</span></div></div>
+        <div class="cell"><div><span class="handle">@dr.tiagoaugusto</span><span class="tag">Concorrente</span></div></div>
+      </div>
+
+      <div class="row body">
+        <div class="cell">Seguidores</div>
+        <div class="cell client">2.246</div>
+        <div class="cell">2.446<span class="trend up">+9%</span></div>
+        <div class="cell">17.000<span class="trend upx2">+657%</span></div>
+        <div class="cell">5.843<span class="trend up">+160%</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Posts</div>
+        <div class="cell client">153</div>
+        <div class="cell">318<span class="trend up">+108%</span></div>
+        <div class="cell">4.316<span class="trend upx2">+2.721%</span></div>
+        <div class="cell">574<span class="trend up">+275%</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Frequência</div>
+        <div class="cell client"><span class="meh">2-3 / sem.</span></div>
+        <div class="cell">Alta<span class="trend up"></span></div>
+        <div class="cell">Muito alta<span class="trend upx2"></span></div>
+        <div class="cell">Alta<span class="trend up"></span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Qualidade do feed</div>
+        <div class="cell client"><span class="meh">3 / 5</span></div>
+        <div class="cell">4 / 5<span class="trend up">+33%</span></div>
+        <div class="cell">5 / 5<span class="trend upx2">+67%</span></div>
+        <div class="cell">4 / 5<span class="trend up">+33%</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Antes / depois</div>
+        <div class="cell client"><span class="meh">Sim (afastador)</span></div>
+        <div class="cell">Sim<span class="trend eq"></span></div>
+        <div class="cell">Sim (rosto)<span class="trend up"></span></div>
+        <div class="cell">Sim<span class="trend eq"></span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Depoimentos</div>
+        <div class="cell client"><span class="no">Não</span></div>
+        <div class="cell"><span class="ok">Sim</span></div>
+        <div class="cell"><span class="ok">Sim</span></div>
+        <div class="cell"><span class="ok">Sim</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Google Meu Negócio</div>
+        <div class="cell client"><span class="ok">5,0 (81 aval.)</span></div>
+        <div class="cell">5,0 (81 aval.)<span class="trend eq"></span></div>
+        <div class="cell">[Verificar]</div>
+        <div class="cell">[Verificar]</div>
+      </div>
+      <div class="row body">
+        <div class="cell">Identidade visual</div>
+        <div class="cell client"><span class="no">Inconsistente</span></div>
+        <div class="cell">Consistente</div>
+        <div class="cell"><span class="ok">Muito consistente</span></div>
+        <div class="cell">Consistente</div>
+      </div>
+    </div>
+
+    <div class="resumo">
+      <div class="lbl">Resumo</div>
+      <div class="txt">O cliente tem <b>base sólida de experiência (+22 anos)</b> e <b>Google Meu Negócio excelente</b>, mas está significativamente atrás dos concorrentes em <b>volume de conteúdo, organização visual e prova social</b>.</div>
+      <div class="takeaway"><b>@draevelineleite</b> é a referência mais forte — 17 mil seguidores e identidade visual muito profissional.</div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">09 / 12</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

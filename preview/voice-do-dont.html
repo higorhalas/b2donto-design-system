@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:280px}
+  .stage{display:grid; grid-template-columns:1fr 1fr; gap:14px; height:100%}
+  .col{
+    padding: 18px 20px;
+    border-radius: 14px;
+    display:flex; flex-direction:column; gap: 12px;
+  }
+  .col.yes{background: linear-gradient(180deg, rgba(0,225,195,0.06), rgba(0,225,195,0.01)); border:1px solid rgba(0,225,195,0.22)}
+  .col.no{background: linear-gradient(180deg, rgba(255,112,144,0.06), rgba(255,112,144,0.01)); border:1px solid rgba(255,112,144,0.22)}
+  h4{font-size:11px; text-transform:uppercase; letter-spacing:0.18em; font-weight:600}
+  .yes h4{color: var(--b2d-cyan)}
+  .no h4{color:#FF7090}
+  ul{list-style:none; display:flex; flex-direction:column; gap:10px}
+  li{font-size:12px; padding-left:18px; position:relative; color:var(--fg-1); line-height:1.4}
+  .yes li::before{content:'✓'; position:absolute; left:0; color: var(--b2d-cyan); font-weight:700}
+  .no li::before{content:'✕'; position:absolute; left:0; color:#FF7090; font-weight:700}
+</style></head><body>
+<div class="stage">
+  <div class="col yes">
+    <h4>Use isso · A.D.E.P.</h4>
+    <ul>
+      <li>"Retorno médio de <b>23x</b> sobre investimento"</li>
+      <li>"Sistema validado de conversão"</li>
+      <li>"Crescimento com processo, não com sorte"</li>
+      <li>"Cada minuto sem resposta reduz a chance de conversão"</li>
+    </ul>
+  </div>
+  <div class="col no">
+    <h4>Evite isso</h4>
+    <ul>
+      <li>"Talvez você consiga mais pacientes"</li>
+      <li>"A gente faz um marketing legal"</li>
+      <li>"Vamos tentar uma campanha"</li>
+      <li>"Engajamento meio fraquinho"</li>
+    </ul>
+  </div>
+</div>
+</body></html>

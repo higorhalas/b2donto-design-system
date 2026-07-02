@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:200px}
+  .stage{display:flex; flex-direction:column; gap:14px; justify-content:center; height:100%}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .badge{display:inline-flex; align-items:center; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:500}
+  .cyan{background: rgba(0,225,195,0.14); color: var(--b2d-cyan)}
+  .purple{background: rgba(167,19,185,0.18); color: #D87BF1}
+  .outline{border:1px solid var(--b2d-line-strong); color:#fff}
+  .success{background: rgba(0,225,195,0.14); color: var(--b2d-cyan)}
+  .danger{background: rgba(255,112,144,0.14); color:#FF7090}
+  .warn{background: rgba(255,200,87,0.14); color: #FFC857}
+  .info{background: rgba(74,108,247,0.18); color:#7E9BFF}
+  .lbl{font-size:10px; color:var(--fg-3); letter-spacing:0.14em; text-transform:uppercase}
+</style></head><body>
+<div class="stage">
+  <div class="lbl">Badges · brand</div>
+  <div class="row">
+    <span class="badge cyan">Sistema validado</span>
+    <span class="badge purple">Bônus</span>
+    <span class="badge outline">300+ clínicas</span>
+    <span class="badge outline">23x ROI</span>
+  </div>
+  <div class="lbl">Badges · semantic / status</div>
+  <div class="row">
+    <span class="badge success">✓ EXCELENTE</span>
+    <span class="badge info">EM ANDAMENTO</span>
+    <span class="badge warn">ATENÇÃO</span>
+    <span class="badge danger">✕ CRÍTICO</span>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:340px; padding:0; background: linear-gradient(135deg, #050922, #0F1A4F)}
+  .stage{display:flex; flex-direction:column; gap:10px; padding: 20px 28px; height:100%; width: 320px; margin: 0 auto; justify-content:center}
+  .card{
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,225,195,0.20);
+    display:flex; align-items:center; gap:12px;
+  }
+  .card .num{font-size: 22px; font-weight:600; color:transparent; -webkit-text-stroke: 1.2px var(--b2d-cyan); line-height:1}
+  .card .txt{font-size:11px; color:#E8EAF5; font-weight:500; line-height:1.3}
+  .card.active{
+    padding: 16px 18px;
+    border-radius: 12px;
+    border-color: rgba(0,225,195,0.4);
+    background: linear-gradient(180deg, rgba(0,225,195,0.06), transparent);
+    box-shadow: inset 0 0 22px rgba(0,225,195,0.08);
+    flex-direction: column; align-items:flex-start; gap:10px;
+  }
+  .card.active .num{font-size:30px; -webkit-text-stroke-width: 1.5px; margin-bottom:0}
+  .card.active .t{font-size:14px; font-weight:700; color:#fff; line-height:1.2}
+  .card.active .sep{height:1px; background: rgba(255,255,255,0.15); width:100%; margin: 4px 0}
+  .card.active .desc{font-size: 10px; color: var(--fg-2); line-height:1.4}
+  .meta{position:absolute; bottom:8px; left:18px; font-size:10px; color:var(--fg-3); letter-spacing:0.16em; text-transform:uppercase}
+</style></head><body>
+<div class="stage">
+  <div class="card"><span class="num">3</span><span class="txt">Narrativa D.E.P.O.S.I.T.O.</span></div>
+  <div class="card"><span class="num">4</span><span class="txt">Efeito bola de neve de indicações</span></div>
+  <div class="card active">
+    <div class="num">5</div>
+    <div class="t">Protocolo Agendamento Autoprogressivo</div>
+    <div class="sep"></div>
+    <div class="desc">Implementação comercial focada em conversão de leads em pacientes na cadeira.</div>
+  </div>
+  <div class="card"><span class="num">6</span><span class="txt">Análise Aprofundada</span></div>
+</div>
+<div class="meta">Card Stack · "you are here" navigation</div>
+</body></html>

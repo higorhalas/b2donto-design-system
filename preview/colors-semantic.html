@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:240px}
+  .stage{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .card{
+    padding:18px 20px; border-radius:14px;
+    position:relative; overflow:hidden;
+  }
+  .card.success{
+    background: var(--grad-cyan-fade);
+    border: 1px solid var(--b2d-line-cyan);
+  }
+  .card.danger{
+    background: var(--grad-danger-fade);
+    border: 1px solid rgba(255,112,144,0.25);
+  }
+  .tag{
+    display:inline-block; padding:4px 10px; border-radius:999px;
+    font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .tag.s{background: rgba(0,225,195,0.14); color: var(--b2d-cyan)}
+  .tag.d{background: rgba(255,112,144,0.14); color: #FF7090}
+  .hex{font-family: var(--font-mono); font-size:11px; color:var(--fg-3); margin-top:4px; letter-spacing:0.05em}
+  .body{font-size:13px; color:var(--fg-1); line-height:1.5; font-weight:500}
+</style></head><body>
+<div class="stage">
+  <div class="card success">
+    <span class="tag s">✓ Resultado positivo</span>
+    <div class="body">Engajamento médio<br>3.2× acima da meta — sistema validado.</div>
+    <div class="hex">#00E1C3 · success</div>
+  </div>
+  <div class="card danger">
+    <span class="tag d">✕ Atenção · crítico</span>
+    <div class="body">Bio sem CTA para WhatsApp — perdendo 100% dos cliques de interesse.</div>
+    <div class="hex">#FF7090 · danger</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide Estratégia · Donut + Cards · v7</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 5;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Stage · 2 columns: donut left, cards stacked right */
+  .stage{
+    position: absolute;
+    left: 80px; right: 80px;
+    top: 222px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 640px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .donut-wrap{
+    width: 620px;
+    height: 620px;
+    margin: 0 auto;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .donut-wrap svg{
+    width: 100%; height: 100%;
+    transform: rotate(-90deg);
+  }
+  .donut-wrap .donut-bg{
+    fill: none;
+    stroke: rgba(255,255,255,0.06);
+    stroke-width: 70;
+  }
+  .donut-wrap .seg{
+    fill: none;
+    stroke-width: 70;
+    stroke-linecap: butt;
+  }
+  .donut-wrap .seg.s-descoberta{ stroke: #4A6CF7; filter: drop-shadow(0 0 16px rgba(74,108,247,0.45)); }
+  .donut-wrap .seg.s-relacionamento{ stroke: #FFB45C; filter: drop-shadow(0 0 16px rgba(255,180,92,0.45)); }
+  .donut-wrap .seg.s-oferta{ stroke: #00E1C3; filter: drop-shadow(0 0 22px rgba(0,225,195,0.55)); }
+
+  .donut-center{
+    position: absolute;
+    inset: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 75%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 50px rgba(0,225,195,0.08);
+  }
+  .donut-center .eyebrow{
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 8px;
+  }
+  .donut-center .total{
+    font-size: 64px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .donut-center .period{
+    font-size: 15px; font-weight: 600;
+    color: var(--fg-2);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+  .donut-center .daily{
+    margin-top: 16px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: rgba(0,225,195,0.14);
+    border: 1px solid rgba(0,225,195,0.50);
+    font-size: 15px; font-weight: 800;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.05em;
+  }
+  .donut-center .daily b{ font-size: 19px; }
+
+  /* Cards stacked right */
+  .cards{
+    display: flex; flex-direction: column;
+    gap: 20px;
+  }
+  .card{
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line-strong);
+    border-left: 6px solid var(--c);
+    border-radius: 14px;
+    padding: 26px 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 28px;
+    align-items: center;
+  }
+  .card.d-oferta{ --c: #00E1C3; }
+  .card.d-relacionamento{ --c: #FFB45C; }
+  .card.d-descoberta{ --c: #4A6CF7; }
+
+  .card .body .top{
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .card .body .phase{
+    font-size: 15px; font-weight: 800;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--c);
+  }
+  .card .body .pct{
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--c-soft, rgba(255,255,255,0.05));
+    border: 1px solid var(--c);
+    font-size: 15px; font-weight: 800;
+    color: var(--c);
+    letter-spacing: 0.04em;
+  }
+  .card.d-oferta{ --c-soft: rgba(0,225,195,0.12); }
+  .card.d-relacionamento{ --c-soft: rgba(255,180,92,0.12); }
+  .card.d-descoberta{ --c-soft: rgba(74,108,247,0.12); }
+
+  .card .body .ttl{
+    font-size: 26px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .card .body .note{
+    font-size: 16px;
+    color: var(--fg-2);
+    line-height: 1.45;
+  }
+  .card .body .note b{ color: #fff; font-weight: 700; }
+
+  .card .money{
+    text-align: right;
+    min-width: 150px;
+  }
+  .card .money .day{
+    font-size: 34px; font-weight: 800;
+    color: var(--c);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .card .money .day small{
+    font-size: 15px; font-weight: 600;
+    color: var(--fg-2);
+    margin-left: 4px;
+  }
+  .card .money .month{
+    font-size: 15px; font-weight: 600;
+    color: var(--fg-3);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+  .card .money .month b{ color: #fff; font-weight: 800; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 5;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="Estratégia · Donut + Cards">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Estratégia · Distribuição da verba</h1>
+      <div class="underline"></div>
+      <div class="sub">Como os R$ 50/dia são distribuídos entre as 3 etapas — concentração no que converte</div>
+    </div>
+
+    <div class="stage">
+
+      <!-- Donut LEFT -->
+      <div class="donut-wrap">
+        <svg viewBox="0 0 600 600">
+          <circle class="donut-bg" cx="300" cy="300" r="208"/>
+          <!-- OFERTA · 60% · top -->
+          <circle class="seg s-oferta" cx="300" cy="300" r="208"
+                  stroke-dasharray="776 1307"
+                  stroke-dashoffset="0"/>
+          <!-- RELACIONAMENTO · 20% -->
+          <circle class="seg s-relacionamento" cx="300" cy="300" r="208"
+                  stroke-dasharray="253 1307"
+                  stroke-dashoffset="-786"/>
+          <!-- DESCOBERTA · 20% -->
+          <circle class="seg s-descoberta" cx="300" cy="300" r="208"
+                  stroke-dasharray="253 1307"
+                  stroke-dashoffset="-1049"/>
+        </svg>
+
+        <div class="donut-center">
+          <div class="eyebrow">VERBA MENSAL</div>
+          <div class="total">R$ 1.500</div>
+          <div class="period">por mês de mídia</div>
+          <div class="daily">R$ <b>50</b> / dia</div>
+        </div>
+      </div>
+
+      <!-- Cards RIGHT -->
+      <div class="cards">
+
+        <div class="card d-oferta">
+          <div class="body">
+            <div class="top">
+              <div class="phase">OFERTA</div>
+              <div class="pct">60%</div>
+            </div>
+            <div class="ttl">Gerar as primeiras vendas</div>
+            <div class="note">Onde está o <b>retorno</b> — público quente convertendo via WhatsApp</div>
+          </div>
+          <div class="money">
+            <div class="day">R$ 30<small>/dia</small></div>
+            <div class="month"><b>R$ 900</b>/mês</div>
+          </div>
+        </div>
+
+        <div class="card d-relacionamento">
+          <div class="body">
+            <div class="top">
+              <div class="phase">RELACIONAMENTO</div>
+              <div class="pct">20%</div>
+            </div>
+            <div class="ttl">Aumentar nível de consciência</div>
+            <div class="note">Remarketing com <b>antes/depois e prova social</b></div>
+          </div>
+          <div class="money">
+            <div class="day">R$ 10<small>/dia</small></div>
+            <div class="month"><b>R$ 300</b>/mês</div>
+          </div>
+        </div>
+
+        <div class="card d-descoberta">
+          <div class="body">
+            <div class="top">
+              <div class="phase">DESCOBERTA</div>
+              <div class="pct">20%</div>
+            </div>
+            <div class="ttl">Aumento de audiência</div>
+            <div class="note">Alcançar mulheres da região com <b>conteúdo de autoridade</b></div>
+          </div>
+          <div class="money">
+            <div class="day">R$ 10<small>/dia</small></div>
+            <div class="month"><b>R$ 300</b>/mês</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 21 · Maio · 2026</span>
+      </div>
+      <div class="page">ESTRATÉGIA · VERBA</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

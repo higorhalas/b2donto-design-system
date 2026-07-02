@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 01 · Capa · v8</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-black-hole);
+  }
+
+  /* Top cyan accent strip */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 6px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Ghost dent symbol — right side, very faint */
+  .ghost{
+    position: absolute;
+    right: -380px; top: 50%;
+    transform: translateY(-50%);
+    width: 1180px; height: auto;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 0 90px rgba(0,225,195,0.35));
+  }
+
+  /* Content stack — left aligned */
+  .content{
+    position: absolute;
+    left: 122px; top: 290px;
+    z-index: 3;
+  }
+  .eyebrow{
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.45em;
+    color: var(--b2d-cyan);
+    text-transform: uppercase;
+    margin: 0 0 22px;
+  }
+  .title{
+    font-size: 132px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: #fff;
+    margin: 0 0 36px;
+  }
+  .underline{
+    width: 200px; height: 6px;
+    background: var(--b2d-cyan);
+    border-radius: 3px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 24px rgba(0,225,195,0.6);
+  }
+  .client{
+    font-size: 56px;
+    font-weight: 700;
+    color: #E8EAF5;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin: 0 0 18px;
+  }
+  .desc{
+    font-size: 22px;
+    color: var(--fg-2);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 122px; bottom: 56px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 17px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; color: #fff; }
+  .footer .sep{ color: var(--fg-3); }
+  .footer .role{ color: var(--fg-2); }
+  .footer .pipe{ color: var(--fg-3); padding: 0 4px; }
+  .footer .date{ color: var(--fg-2); }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="01 Capa">
+    <div class="topbar"></div>
+
+    <img class="ghost" src="../../assets/logos/b2donto-symbol-ghost.png" alt="">
+
+    <div class="content">
+      <div class="eyebrow">B R I E F I N G</div>
+      <h1 class="title">RAIO-X 360°</h1>
+      <div class="underline"></div>
+      <div class="client">Clínica Cristiano Togni</div>
+      <p class="desc">CCT Odonto · Diagnóstico inicial da presença digital</p>
+    </div>
+
+    <div class="footer">
+      <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+      <span class="sep">·</span>
+      <span class="role">Aceleradora comercial</span>
+      <span class="pipe">|</span>
+      <span class="date">Maio · 2026</span>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

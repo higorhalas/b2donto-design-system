@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 06 · Análise Facebook · v1</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<script src="image-slot.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    /* Fundo oficial do design system */
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  /* Top cyan accent bar */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header ----------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Main grid (3 columns) -------------------------------- */
+  .grid{
+    position: absolute;
+    left: 64px; right: 64px;
+    top: 210px; bottom: 44px;
+    display: grid;
+    grid-template-columns: 468px 1fr 1fr;
+    gap: 28px;
+  }
+
+  /* -- IG mock --------------------------------------------- */
+  .phone{ display: flex; flex-direction: column; }
+  .ig{
+    flex: 0 0 auto;
+    align-self: start;
+    /* largura = a menor entre a coluna (468px) e o que a altura permite,
+       pra o print caber inteiro (sem corte) respeitando o rodapé */
+    width: min(468px, calc(var(--slot-maxh, 670px) * var(--shot-arn, 1)));
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 22px;
+    background: #050922;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+    font-size: 14px;
+  }
+  .ig .bar .handle{ font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    aspect-ratio: var(--shot-ar, 1 / 1);
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 16px 8px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 22px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 6px;
+    font-size: 10px; color: var(--fg-3);
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+
+  /* -- Findings columns ------------------------------------- */
+  .findings{ display: flex; flex-direction: column; gap: 12px; }
+  .findings .head{
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 4px;
+    min-height: 36px;
+  }
+  .findings.positives .head{ color: var(--b2d-cyan); }
+  .findings.attention .head{ color: #FF7090; }
+  .findings .head .glyph{
+    width: 36px; height: 36px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  .findings.attention .head .glyph{
+    background: transparent;
+    color: #FF7090;
+    width: auto; height: auto;
+  }
+  .findings.attention .head .glyph svg{ display: block; }
+  .findings.positives .head .glyph{
+    background: rgba(0,225,195,0.16); color: var(--b2d-cyan);
+  }
+  .findings.attention .head .glyph{
+    background: rgba(255,112,144,0.16); color: #FF7090;
+  }
+
+  /* All cards identical: fixed height, fixed padding */
+  .findings .card{
+    height: 78px;
+    padding: 0 22px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .findings.attention .card .m{
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .findings.attention .card .m svg{ display: block; }
+  .findings.positives .card{
+    background: linear-gradient(180deg, rgba(0,225,195,0.06), rgba(0,225,195,0.01));
+    border: 1px solid rgba(0,225,195,0.30);
+  }
+  .findings.attention .card{
+    background: linear-gradient(180deg, rgba(255,112,144,0.06), rgba(255,112,144,0.01));
+    border: 1px solid rgba(255,112,144,0.28);
+  }
+  .findings .card .m{
+    font-weight: 800; font-size: 21px;
+    line-height: 1;
+  }
+  .findings.positives .card .m{ color: var(--b2d-cyan); }
+  .findings.attention .card .m{ color: #FF7090; }
+  .findings .card .t{
+    font-size: 20px; font-weight: 500; color: #fff;
+    line-height: 1.35;
+  }
+
+  /* -- Footer ----------------------------------------------- */
+  .footer{
+    position: absolute; left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="06 Análise Facebook">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Análise Facebook</h1>
+      <div class="underline"></div>
+      <div class="sub">Status da presença no Facebook e impacto direto na capacidade de rodar Meta Ads</div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== FB MOCK ===== -->
+      <div class="phone">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">Dr. Cristiano Togni</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide06-fb"
+                        placeholder="Inserir screenshot do perfil Facebook"
+                        shape="rect" fit="cover" position="50% 50%"></image-slot>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== POSITIVES ===== -->
+      <div class="findings positives">
+        <div class="head"><span class="glyph">✓</span>Pontos Positivos</div>
+        <div class="card"><span class="m">✓</span><div class="t">3 mil amigos — boa rede de contatos</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Cross-post do Instagram (conteúdo replicado)</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Engajamento razoável — 28 reações · 1,2k views</div></div>
+      </div>
+
+      <!-- ===== ATTENTION ===== -->
+      <div class="findings attention">
+        <div class="head"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span>Pontos de Atenção</div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Não tem Página Comercial — é perfil pessoal <b style="color:#FF7090; font-weight:800">(CRÍTICO)</b></div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Não pode rodar Meta Ads sem Página Comercial</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem botão de ação — WhatsApp ou agendamento</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem avaliações de pacientes</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem horários e informações comerciais</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Foto de capa genérica — sem branding</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">06 / 12</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

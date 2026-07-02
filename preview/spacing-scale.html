@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:220px}
+  .stage{display:flex; flex-direction:column; gap:14px}
+  .lbl{font-size:10px; color:var(--fg-3); letter-spacing:0.14em; text-transform:uppercase}
+  .row{display:flex; align-items:flex-end; gap:14px}
+  .item{display:flex; flex-direction:column; align-items:center; gap:8px}
+  .bar{
+    background: var(--b2d-cyan);
+    height: 14px;
+    border-radius: 4px;
+    box-shadow: 0 0 18px rgba(0,225,195,0.35);
+  }
+  .num{font-family: var(--font-mono); font-size:11px; color:#fff; font-weight:600}
+  .tok{font-size:9px; color:var(--fg-3); letter-spacing:0.10em; text-transform:uppercase; font-family: var(--font-mono)}
+</style></head><body>
+<div class="stage">
+  <div class="lbl">Spacing · 4-px base · used inside cards & between rows</div>
+  <div class="row">
+    <div class="item"><div class="bar" style="width:4px"></div><div class="num">4</div><div class="tok">space-1</div></div>
+    <div class="item"><div class="bar" style="width:8px"></div><div class="num">8</div><div class="tok">space-2</div></div>
+    <div class="item"><div class="bar" style="width:12px"></div><div class="num">12</div><div class="tok">space-3</div></div>
+    <div class="item"><div class="bar" style="width:16px"></div><div class="num">16</div><div class="tok">space-4</div></div>
+    <div class="item"><div class="bar" style="width:24px"></div><div class="num">24</div><div class="tok">space-6</div></div>
+    <div class="item"><div class="bar" style="width:32px"></div><div class="num">32</div><div class="tok">space-8</div></div>
+    <div class="item"><div class="bar" style="width:48px"></div><div class="num">48</div><div class="tok">space-12</div></div>
+    <div class="item"><div class="bar" style="width:64px"></div><div class="num">64</div><div class="tok">space-16</div></div>
+    <div class="item"><div class="bar" style="width:80px"></div><div class="num">80</div><div class="tok">space-20</div></div>
+    <div class="item"><div class="bar" style="width:96px"></div><div class="num">96</div><div class="tok">space-24</div></div>
+  </div>
+</div>
+</body></html>

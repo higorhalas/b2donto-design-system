@@ -1,0 +1,4 @@
+.DS_Store
+_pdf_tmp/
+*_backup_antigas/
+node_modules/

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:200px}
+  .stage{display:flex; align-items:center; gap:32px; height:100%; padding-left: 8px}
+  .num{
+    font-size: 120px; font-weight:700; color: var(--b2d-cyan);
+    text-shadow: 0 0 24px rgba(0,225,195,0.55);
+    line-height:1;
+  }
+  .arrow{
+    width: 110px; height: 110px;
+    border: 3px solid var(--b2d-cyan);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 30px rgba(0,225,195,0.3), inset 0 0 30px rgba(0,225,195,0.1);
+  }
+  .ring{
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, transparent 40%, rgba(0,225,195,0.15) 41%, rgba(0,225,195,0.15) 44%, transparent 45%),
+      radial-gradient(circle, transparent 55%, rgba(0,225,195,0.24) 56%, rgba(0,225,195,0.24) 59%, transparent 60%);
+  }
+  .blob{
+    width: 130px; height: 130px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    background: var(--grad-brand);
+    filter: blur(1px);
+  }
+  .lbl{font-size:10px; color:var(--fg-3); letter-spacing:0.14em; text-transform:uppercase; position:absolute; bottom:6px; left:50%; transform:translateX(-50%); white-space:nowrap}
+  .item{position:relative; padding-bottom: 16px; display:flex; align-items:center; justify-content:center; flex:1}
+</style></head><body>
+<div class="stage">
+  <div class="item"><div class="num">1</div><div class="lbl">Neon number</div></div>
+  <div class="item"><div class="arrow"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E1C3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></div><div class="lbl">Arrow disc</div></div>
+  <div class="item"><div class="ring"></div><div class="lbl">Concentric rings</div></div>
+  <div class="item"><div class="blob"></div><div class="lbl">Gradient blob</div></div>
+</div>
+</body></html>

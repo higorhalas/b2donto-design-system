@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Briefing Raio-X 360° · CCT Odonto · Print</title>
+<style>
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html, body{
+    background: #050922;
+    font-family: 'Sora', system-ui, sans-serif;
+    color: #fff;
+  }
+
+  /* SCREEN preview · scale to fit */
+  @media screen{
+    body{
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .frame{
+      width: min(calc(100vw - 96px), 1280px);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      box-shadow: 0 30px 80px -20px rgba(0,0,0,0.7);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .frame iframe{
+      position: absolute;
+      top: 0; left: 0;
+      width: 1920px;
+      height: 1080px;
+      border: 0;
+      transform-origin: top left;
+    }
+    .help{
+      position: fixed;
+      left: 20px; bottom: 20px;
+      background: rgba(10,14,46,0.92);
+      color: #00E1C3;
+      border: 1px solid rgba(0,225,195,0.45);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 12px 18px;
+      border-radius: 12px;
+      z-index: 999;
+      max-width: 320px;
+      line-height: 1.4;
+    }
+    .help kbd{
+      background: rgba(0,225,195,0.15);
+      border: 1px solid rgba(0,225,195,0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      color: #fff;
+    }
+  }
+
+  /* PRINT · each iframe becomes one page at 1920x1080 */
+  @page{ size: 1920px 1080px; margin: 0; }
+  @media print{
+    body{
+      background: #050922;
+      padding: 0;
+      margin: 0;
+    }
+    .help{ display: none !important; }
+    .frame{
+      width: 1920px !important;
+      height: 1080px !important;
+      aspect-ratio: auto !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .frame iframe{
+      position: static !important;
+      width: 1920px !important;
+      height: 1080px !important;
+      transform: none !important;
+      border: 0 !important;
+      display: block !important;
+    }
+    .frame:last-child{
+      page-break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="help">
+    Pressione <kbd>Cmd</kbd>+<kbd>P</kbd> · escolha <b>Salvar como PDF</b> · tamanho da página <b>1920×1080 px</b> (paisagem) · margens <b>nenhuma</b>
+  </div>
+
+  <div class="frame" id="s01"><iframe data-src="Slide1_Capa.html"></iframe></div>
+  <div class="frame" id="s02"><iframe data-src="Slide2_Resumo.html"></iframe></div>
+  <div class="frame" id="s03"><iframe data-src="Slide3_Diagnostico.html"></iframe></div>
+  <div class="frame" id="s04"><iframe data-src="Slide4_IG_Estrutura.html"></iframe></div>
+  <div class="frame" id="s05"><iframe data-src="Slide5_IG_Feed.html"></iframe></div>
+  <div class="frame" id="s06"><iframe data-src="Slide6_Facebook.html"></iframe></div>
+  <div class="frame" id="s07"><iframe data-src="Slide7_GoogleMN.html"></iframe></div>
+  <div class="frame" id="s08"><iframe data-src="Slide8_Materiais.html"></iframe></div>
+  <div class="frame" id="s09"><iframe data-src="Slide9_Benchmark.html"></iframe></div>
+  <div class="frame" id="s10"><iframe data-src="SlidePersona_Facetas.html"></iframe></div>
+  <div class="frame" id="s11"><iframe data-src="SlidePersona_Implantes.html"></iframe></div>
+  <div class="frame" id="s12"><iframe data-src="SlideReferencias.html"></iframe></div>
+  <div class="frame" id="s13"><iframe data-src="SlideSonho.html"></iframe></div>
+  <div class="frame" id="s14"><iframe data-src="SlideEstrategia.html"></iframe></div>
+  <div class="frame" id="s15"><iframe data-src="Slide10_Recomendacoes.html"></iframe></div>
+  <div class="frame" id="s16"><iframe data-src="Slide11_Plano.html"></iframe></div>
+  <div class="frame" id="s17"><iframe data-src="Slide12_ProximosPassos.html"></iframe></div>
+
+<script>
+  // Disable deck-stage scaling inside each iframe so they render at native 1920×1080.
+  function forceNoScale(iframe){
+    try{
+      const doc = iframe.contentDocument;
+      if (!doc) return;
+      const stage = doc.querySelector('deck-stage');
+      if (stage){
+        stage.setAttribute('noscale', '');
+        // Some deck-stage versions also store scale in a CSS var on a child:
+        const inner = stage.shadowRoot && stage.shadowRoot.querySelector('div');
+        if (inner) inner.style.transform = 'none';
+        // Force the section to its native size
+        stage.querySelectorAll('section').forEach(s => {
+          s.style.transform = 'none';
+          s.style.width = '1920px';
+          s.style.height = '1080px';
+        });
+      }
+    }catch(e){
+      console.warn('Could not adjust iframe', e);
+    }
+  }
+
+  // Lazy load + fit-to-screen scale
+  function setupScreenFit(frame){
+    const iframe = frame.querySelector('iframe');
+    const w = frame.clientWidth;
+    const scale = w / 1920;
+    iframe.style.transform = 'scale(' + scale + ')';
+  }
+
+  document.querySelectorAll('.frame').forEach(frame => {
+    const iframe = frame.querySelector('iframe');
+    iframe.src = iframe.dataset.src;
+    iframe.onload = () => {
+      forceNoScale(iframe);
+      setupScreenFit(frame);
+    };
+  });
+
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.frame').forEach(setupScreenFit);
+  });
+
+  // Before print — make sure all iframes render at native size
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('iframe').forEach(iframe => {
+      iframe.style.transform = 'none';
+      forceNoScale(iframe);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:380px; padding:0; background: radial-gradient(ellipse at center, #0F1A4F 0%, #050922 70%); overflow:hidden}
+  .stage{position:relative; width:100%; height:100%; padding: 18px 24px}
+  .spirograph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; opacity:0.55}
+  .spirograph svg{width:55%; height:90%; max-height:340px}
+  .hub{
+    position:absolute; left:50%; top:50%; transform: translate(-50%,-50%);
+    width: 86px; height: 86px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 70%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 0 1px rgba(0,225,195,0.4), 0 0 30px rgba(0,225,195,0.35), inset 0 0 20px rgba(0,225,195,0.1);
+    z-index: 3;
+  }
+  .hub img{width: 55%; height: 55%; object-fit:contain}
+  .connectors{position:absolute; inset:0; pointer-events:none; z-index:1}
+  .connectors svg{width:100%; height:100%}
+  .connectors line{stroke: rgba(0,225,195,0.5); stroke-width:1.2; stroke-dasharray: 2 5}
+  .cards{position:relative; height:100%; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr 1fr; gap: 8px 220px; z-index:2}
+  .card{
+    align-self:center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid rgba(0,225,195,0.22);
+    display:flex; align-items:center; gap:10px;
+    box-shadow: inset 0 0 16px rgba(0,225,195,0.06);
+    backdrop-filter: blur(4px);
+  }
+  .card .num{
+    font-size: 26px; font-weight:600;
+    color: transparent;
+    -webkit-text-stroke: 1.4px var(--b2d-cyan);
+    line-height:1; min-width: 22px;
+  }
+  .card .txt{font-size:11px; color:#fff; font-weight:500; line-height:1.25}
+  .card.right{flex-direction: row-reverse; text-align:right}
+  .card.right .txt{text-align:right}
+  .meta{position:absolute; bottom:8px; left:16px; font-size:9px; color:var(--fg-3); letter-spacing:0.16em; text-transform:uppercase; z-index:5}
+</style></head><body>
+<div class="stage">
+  <div class="spirograph">
+    <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="rgba(74,108,247,0.45)" stroke-width="0.3">
+        <ellipse cx="0" cy="0" rx="85" ry="35"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(15)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(30)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(45)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(60)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(75)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(90)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(105)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(120)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(135)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(150)"/><ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(165)"/>
+      </g>
+      <g fill="none" stroke="rgba(0,225,195,0.28)" stroke-width="0.25">
+        <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(7)"/><ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(22)"/><ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(37)"/><ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(52)"/><ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(67)"/><ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(82)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="connectors">
+    <svg viewBox="0 0 100 56.25" preserveAspectRatio="none">
+      <line x1="22" y1="15" x2="50" y2="28"/><line x1="22" y1="28" x2="50" y2="28"/><line x1="22" y1="41" x2="50" y2="28"/>
+      <line x1="50" y1="28" x2="78" y2="15"/><line x1="50" y1="28" x2="78" y2="28"/><line x1="50" y1="28" x2="78" y2="41"/>
+    </svg>
+  </div>
+  <div class="hub"><img src="../assets/logos/b2donto-symbol-original.png" alt=""/></div>
+  <div class="cards">
+    <div class="card"><span class="num">1</span><span class="txt">Briefing Raio-X 360°</span></div>
+    <div class="card right"><span class="num">3</span><span class="txt">Narrativa D.E.P.O.S.I.T.O.</span></div>
+    <div class="card"><span class="num">2</span><span class="txt">Vitrine Digital 3E</span></div>
+    <div class="card right"><span class="num">5</span><span class="txt">Comercial Lucrativo</span></div>
+    <div class="card"><span class="num">4</span><span class="txt">Conversão Autoprogressiva</span></div>
+    <div class="card right"><span class="num">6</span><span class="txt">Aceleração Comercial</span></div>
+  </div>
+  <div class="meta">Radial Hub · 6 etapas · spirograph + dotted connectors</div>
+</div>
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Atendimento · Funil de conversão</title>
+<link href="../../assets/logos/b2donto-symbol-original.png" rel="icon" type="image/png"/>
+<link href="../../colors_and_type.css" rel="stylesheet"/>
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+  deck-stage > section{
+    position: relative; color: var(--fg-1); font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+  :root{ --alert:#FF2D55; --alert-soft:rgba(255,45,85,0.08); --alert-line:rgba(255,45,85,0.65); }
+  .topbar{ position:absolute; left:0; right:0; top:0; height:4px; background:var(--b2d-cyan); z-index:4; }
+  .header{ position:absolute; left:96px; top:60px; right:96px; z-index:2; }
+  .header h1{ font-size:56px; font-weight:800; line-height:1.08; letter-spacing:-0.02em; color:#fff; margin:0 0 12px; }
+  .header .underline{ width:84px; height:4px; background:var(--b2d-cyan); border-radius:2px; margin-bottom:10px; }
+  .header .sub{ font-size:22px; color:var(--fg-2); line-height:1.5; max-width:1260px; }
+
+  /* Container que empilha funil + apoio sem nunca sobrepor */
+  .stage{ position:absolute; left:64px; right:64px; top:252px; bottom:92px;
+          display:flex; flex-direction:column; justify-content:center; gap:38px; }
+  .funnel{ display:grid; grid-template-columns:repeat(3,1fr); gap:34px; position:relative; }
+  .step{ border:1px solid var(--b2d-line-strong); border-radius:16px;
+         background:rgba(255,255,255,0.02); padding:28px 26px; position:relative;
+         display:flex; flex-direction:column; gap:8px; min-height:312px; }
+  /* setas brancas, sobrepostas no vão entre os cards (não roubam largura) */
+  .arrow{ position:absolute; top:50%; transform:translate(-50%,-50%); z-index:3;
+          color:#fff; font-size:44px; font-weight:700; line-height:1; }
+  .a1{ left:calc((100% - 68px) / 3 + 17px); }
+  .a2{ left:calc((100% - 68px) / 3 * 2 + 51px); }
+  .support{ display:grid; grid-template-columns:repeat(3,1fr); gap:34px; align-items:stretch; }
+  .mini{ border:1px solid var(--b2d-line-strong); border-radius:16px;
+         background:rgba(255,255,255,0.02); padding:28px 28px; position:relative;
+         display:flex; flex-direction:column; gap:8px; min-height:312px; }
+
+  /* badge numérico */
+  .num{ position:absolute; top:-15px; left:24px; width:30px; height:30px; border-radius:50%;
+        background:var(--b2d-deep-navy); border:1px solid var(--b2d-line-strong);
+        display:flex; align-items:center; justify-content:center;
+        font-size:14px; font-weight:800; color:var(--fg-2); }
+
+  /* sinal de status (troca pela classe do card) */
+  .sig{ position:absolute; top:-15px; right:18px; width:30px; height:30px; }
+  .sig svg{ width:30px; height:30px; display:block; }
+  .sig-warn svg{ filter: drop-shadow(0 0 6px rgba(255,45,85,0.85)); }
+  .sig-warn, .sig-ok{ display:none; }
+  .warn .sig-warn{ display:block; } .ok .sig-ok{ display:block; } .neutral .sig-ok{ display:block; }
+
+  .lbl{ font-size:17px; letter-spacing:0.10em; text-transform:uppercase; color:var(--fg-3); margin-top:6px; }
+  .val{ font-size:24px; font-weight:800; color:#fff; line-height:1.15; }
+  .obs{ font-size:20.5px; color:var(--fg-2); line-height:1.5; margin-top:6px; }
+  .melhoria{ font-size:19.5px; color:var(--b2d-cyan); line-height:1.45; margin-top:14px; padding-top:12px;
+             border-top:1px solid rgba(255,255,255,0.08); }
+  .melhoria::before{ content:"↗ "; font-weight:800; }
+
+  /* cores por status */
+  .step.neutral{ border-color:rgba(0,225,195,0.30); }
+  .step.ok, .mini.ok{ border-color:rgba(0,225,195,0.32); }
+  .step.warn, .mini.warn{ border-color:var(--alert-line); border-width:1.6px; background:var(--alert-soft); }
+  .step.warn .lbl, .mini.warn .lbl{ color:#FF6B85; }
+
+  .footer{ position:absolute; left:96px; right:96px; bottom:36px; display:flex; align-items:center; justify-content:space-between; z-index:3; }
+  .footer .left{ display:flex; align-items:center; gap:16px; font-size:13px; color:var(--fg-2); }
+  .footer .wm .b2{ font-weight:800; color:#fff; } .footer .wm .donto{ font-weight:300; }
+  .footer .left .sep, .footer .left .meta{ color:var(--fg-3); }
+  .footer .page{ font-family:var(--font-mono); font-size:13px; font-weight:700; letter-spacing:0.20em; color:var(--fg-3); }
+
+  /* glifos reutilizados */
+  .gw{}
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+<section class="slide" data-screen-label="Atendimento · Funil de conversão">
+<div class="topbar"></div>
+<div class="header">
+<h1>Atendimento · Funil de conversão</h1>
+<div class="underline"></div>
+<div class="sub">Onde os contatos que chegam vão se perdendo, da resposta ao comparecimento. É aqui que o resultado do anúncio se ganha ou se perde.</div>
+</div>
+<div class="stage">
+<div class="funnel">
+<div class="arrow a1">›</div>
+<div class="arrow a2">›</div>
+<div class="step warn" data-field="atend_tempo">
+<div class="num">1</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Tempo de resposta</div>
+<div class="val">Mais de 4 minutos</div>
+<div class="obs">Lead de anúncio esfria em minutos: após 5 min a conversão cai até 8x.</div>
+<div class="melhoria">Ideal responder em até 4 min; uma IA de pré-atendimento garante isso.</div>
+</div>
+<div class="step warn" data-field="atend_agendou">
+<div class="num">2</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Agenda avaliação</div>
+<div class="val">2 de 10</div>
+<div class="obs">Poucos contatos agendam: gargalo logo no início do funil.</div>
+<div class="melhoria">Otimizar tempo de resposta + protocolo de agendamento autoprogressivo + IA de pré-atendimento.</div>
+</div>
+<div class="step warn" data-field="atend_compareceu">
+<div class="num">3</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Comparece</div>
+<div class="val">1 de 10</div>
+<div class="obs">Comparecimento baixo: o maior vazamento do funil.</div>
+<div class="melhoria">Agendar gerando senso de comprometimento + lembrete cadenciado e ligação + vídeo de lembrete personalizado.</div>
+</div>
+</div>
+<div class="support">
+<div class="mini warn" data-field="atend_quem">
+<div class="num">4</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Quem atende</div>
+<div class="val">Você mesmo(a)</div>
+<div class="obs">Você acumula clínica e atendimento de leads.</div>
+<div class="melhoria">Delegar o 1º atendimento (secretária treinada ou IA) pra não perder lead enquanto atende.</div>
+</div>
+<div class="mini ok" data-field="atend_agenda">
+<div class="num">5</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Canal de agendamento</div>
+<div class="val">WhatsApp</div>
+<div class="obs">Canal direto e de baixa fricção, o lead já chega pelo WhatsApp.</div>
+<div class="melhoria">Manter o WhatsApp como porta principal, com resposta rápida.</div>
+</div>
+<div class="mini warn" data-field="atend_perda">
+<div class="num">6</div>
+<div class="sig sig-warn"><svg viewbox="0 0 32 30"><path d="M16 2 L30 28 L2 28 Z" fill="#FF2D55"></path><rect fill="#fff" height="9" rx="1.6" width="3.2" x="14.4" y="10"></rect><circle cx="16" cy="23.5" fill="#fff" r="1.9"></circle></svg></div>
+<div class="sig sig-ok"><svg viewbox="0 0 30 30"><circle cx="15" cy="15" fill="none" r="13.5" stroke="#00E1C3" stroke-width="2.5"></circle><path d="M8 15 l4.5 4.5 l9 -10" fill="none" stroke="#00E1C3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></div>
+<div class="lbl">Perda no atendimento</div>
+<div class="val">Sim, bastante</div>
+<div class="obs">Pacientes somem entre o contato e a consulta.</div>
+<div class="melhoria">Verificar tempo de resposta + follow-up cadenciado pra recuperar quem esfria + trabalhar melhor o nível de consciência do público.</div>
+</div>
+</div>
+</div>
+<div class="footer">
+<div class="left"><span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span><span class="sep">·</span><span class="meta">Aceleradora comercial · 16 · Maio · 2026</span></div>
+<div class="page">ATENDIMENTO · FUNIL</div>
+</div>
+</section>
+</deck-stage>
+</body>
+</html>

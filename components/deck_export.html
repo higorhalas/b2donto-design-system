@@ -1,0 +1,4869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Deck Export · Briefing Raio-X 360°</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="image-slot.js"></script>
+<style>
+  *{ box-sizing: border-box; }
+  body { margin:0; padding:0; background:#050922; font-family: 'Sora', sans-serif; color:#fff; }
+  .cell { width: 1920px; height: 1080px; display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<template id="t-s01"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-black-hole);
+  }
+
+  /* Top cyan accent strip */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 6px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Ghost dent symbol — right side, very faint */
+  .ghost{
+    position: absolute;
+    right: -380px; top: 50%;
+    transform: translateY(-50%);
+    width: 1180px; height: auto;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 0 90px rgba(0,225,195,0.35));
+  }
+
+  /* Content stack — left aligned */
+  .content{
+    position: absolute;
+    left: 122px; top: 290px;
+    z-index: 3;
+  }
+  .eyebrow{
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.45em;
+    color: var(--b2d-cyan);
+    text-transform: uppercase;
+    margin: 0 0 22px;
+  }
+  .title{
+    font-size: 132px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: #fff;
+    margin: 0 0 36px;
+  }
+  .underline{
+    width: 200px; height: 6px;
+    background: var(--b2d-cyan);
+    border-radius: 3px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 24px rgba(0,225,195,0.6);
+  }
+  .client{
+    font-size: 56px;
+    font-weight: 700;
+    color: #E8EAF5;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin: 0 0 18px;
+  }
+  .desc{
+    font-size: 22px;
+    color: var(--fg-2);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 122px; bottom: 56px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 17px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; color: #fff; }
+  .footer .sep{ color: var(--fg-3); }
+  .footer .role{ color: var(--fg-2); }
+  .footer .pipe{ color: var(--fg-3); padding: 0 4px; }
+  .footer .date{ color: var(--fg-2); }
+</style><section class="slide" data-screen-label="01 Capa">
+    <div class="topbar"></div>
+
+    <img class="ghost" src="../../assets/logos/b2donto-symbol-ghost.png" alt="">
+
+    <div class="content">
+      <div class="eyebrow">B R I E F I N G</div>
+      <h1 class="title">RAIO-X 360°</h1>
+      <div class="underline"></div>
+      <div class="client">Clínica Cristiano Togni</div>
+      <p class="desc">CCT Odonto · Diagnóstico inicial da presença digital</p>
+    </div>
+
+    <div class="footer">
+      <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+      <span class="sep">·</span>
+      <span class="role">Aceleradora comercial</span>
+      <span class="pipe">|</span>
+      <span class="date">Maio · 2026</span>
+    </div>
+  </section></template>
+<template id="t-s02"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-black-hole);
+  }
+
+  /* Top cyan accent strip */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .title{
+    position: absolute;
+    left: 82px; top: 56px;
+    font-size: 36px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0;
+    z-index: 2;
+  }
+  .underline{
+    position: absolute;
+    left: 82px; top: 116px;
+    width: 86px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  /* Card grid 2x2 */
+  .grid{
+    position: absolute;
+    left: 82px; right: 47px;
+    top: 156px; bottom: 84px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 32px;
+  }
+
+  /* Card */
+  .card{
+    background: var(--b2d-deep-navy);
+    border: 1.5px solid rgba(0,225,195,0.55);
+    border-radius: 14px;
+    padding: 28px 32px;
+    position: relative;
+    display: flex; flex-direction: column;
+    box-shadow: 0 8px 30px -16px rgba(0,0,0,0.5);
+  }
+
+  /* Card header — circle + title */
+  .card .head{
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 20px;
+  }
+  .card .num{
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    border: 1.8px solid var(--b2d-cyan);
+    background: var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--b2d-cyan);
+    font-size: 34px; font-weight: 400;
+    flex-shrink: 0;
+  }
+  .card .head .name{
+    font-size: 27px; font-weight: 700;
+    color: #E8EAF5;
+    letter-spacing: 0.005em;
+  }
+
+  /* Separator under header */
+  .card .sep{
+    height: 1px;
+    background: var(--b2d-navy-lift);
+    margin-bottom: 18px;
+  }
+
+  /* Rows */
+  .rows{
+    display: grid;
+    grid-template-columns: 220px 1fr 28px;
+    column-gap: 18px;
+    row-gap: 22px;
+    align-items: center;
+  }
+  .rows .lbl{
+    font-size: 16px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--b2d-dim-grey);
+    text-transform: uppercase;
+  }
+  .rows .val{
+    font-size: 23px; font-weight: 400;
+    color: #E8EAF5;
+    line-height: 1.3;
+  }
+  .rows .val.bold{
+    font-weight: 700;
+  }
+  .rows .alert{
+    display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    line-height: 1;
+  }
+  .rows .alert svg{ width: 28px; height: 28px; display: block; }
+  .rows .alert.empty{ /* placeholder column, keep grid alignment */ }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 82px; right: 47px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .left{ display: flex; align-items: center; gap: 0; }
+  .footer .wm .b2{ font-weight: 700; color: #fff; }
+  .footer .wm .donto{ font-weight: 400; color: #fff; }
+  .footer .sep{ color: var(--fg-2); padding: 0 8px; }
+  .footer .pipe{ color: var(--fg-3); padding: 0 12px; }
+  .footer .page{
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--b2d-dim-grey);
+  }
+</style><section class="slide" data-screen-label="02 Resumo Inicial do Cliente">
+    <div class="topbar"></div>
+
+    <h1 class="title">Resumo Inicial do Cliente</h1>
+    <div class="underline"></div>
+
+    <div class="grid">
+
+      <!-- ===== CARD 1 · Sobre o Negócio ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">01</div>
+          <div class="name">Sobre o Negócio</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">FOCO</div>
+          <div class="val">Facetas de resina e Implantes</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">TICKET MÉDIO</div>
+          <div class="val">R$5k (resina) · R$15k (implante)</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">ATUAÇÃO</div>
+          <div class="val">+22 anos em Reabilitação Oral</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">CANAIS</div>
+          <div class="val">Instagram + Google Ads (anterior)</div>
+          <div class="alert empty"></div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 2 · Atendimento Comercial ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">02</div>
+          <div class="name">Atendimento Comercial</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">QUEM ATENDE</div>
+          <div class="val">Secretária — comissão R$15/agend.</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">COMPARECIMENTO</div>
+          <div class="val bold">4 a cada 10 (40%)</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+
+          <div class="lbl">FOLLOW-UP</div>
+          <div class="val bold">Não faz</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+
+          <div class="lbl">SOCIAL SELLING</div>
+          <div class="val bold">Não sabe o que é</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 3 · Público e Posicionamento ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">03</div>
+          <div class="name">Público e Posicionamento</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">LOCALIZAÇÃO</div>
+          <div class="val">Curitiba — Novo Mundo</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">PACIENTE IDEAL</div>
+          <div class="val">Pessoas em busca de reabilitação oral</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">POSICIONAMENTO</div>
+          <div class="val">Intermediário / Premium</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">DIFERENCIAIS</div>
+          <div class="val">+22 anos de experiência · reabilitação oral</div>
+          <div class="alert empty"></div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 4 · Metas e Histórico ===== -->
+      <div class="card">
+        <div class="head">
+          <div class="num">04</div>
+          <div class="name">Metas e Histórico</div>
+        </div>
+        <div class="sep"></div>
+        <div class="rows">
+          <div class="lbl">FATURAMENTO ATUAL</div>
+          <div class="val">R$20k–50k / mês</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">META 6M</div>
+          <div class="val">R$100k / mês</div>
+          <div class="alert empty"></div>
+
+          <div class="lbl">AGÊNCIA ANTERIOR</div>
+          <div class="val bold">Insatisfeito com resultados</div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></div>
+
+          <div class="lbl">REMARKETING</div>
+          <div class="val">Sem lista de pacientes</div>
+          <div class="alert empty"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span>Aceleradora comercial</span>
+        <span class="pipe">|</span>
+        <span>Maio · 2026</span>
+      </div>
+      <div class="page">02 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s03"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-black-hole);
+  }
+
+  /* Top cyan accent strip */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .title{
+    position: absolute;
+    left: 82px; top: 56px;
+    font-size: 46px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0;
+    z-index: 2;
+  }
+  .underline{
+    position: absolute;
+    left: 82px; top: 132px;
+    width: 96px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    z-index: 2;
+  }
+  .sub{
+    position: absolute;
+    left: 82px; top: 148px;
+    font-size: 18px; color: var(--fg-2);
+    z-index: 2;
+  }
+
+  /* Saúde-do-canal header (right) */
+  .health-h{
+    position: absolute;
+    right: 47px; top: 186px;
+    z-index: 2;
+    width: 300px;
+    text-align: left;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .health-h::before{
+    content: '';
+    display: inline-block;
+    width: 22px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0,225,195,0.7);
+  }
+  .health-h .lbl{
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--b2d-cyan);
+    text-transform: uppercase;
+  }
+
+  /* Card list */
+  .stack{
+    position: absolute;
+    left: 82px; right: 47px;
+    top: 220px;
+    display: flex; flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Card */
+  .card{
+    position: relative;
+    background: var(--b2d-deep-navy);
+    border: 1.5px solid rgba(0,225,195,0.55);
+    border-radius: 14px;
+    padding: 20px 26px 20px 36px;
+    display: grid;
+    grid-template-columns: 60px 240px 150px 1fr 280px;
+    column-gap: 22px;
+    align-items: center;
+    min-height: 104px;
+    overflow: hidden;
+  }
+  /* Status accent stripe on the left */
+  .card::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--accent, var(--b2d-cyan));
+  }
+  .card.s-atencao{ --accent: #FFB45C; }
+  .card.s-critico{ --accent: #FF5C8A; }
+  .card.s-bom{ --accent: #00E1C3; }
+  .card.s-pendente{
+    --accent: #6B7299;
+    opacity: 0.78;
+    border-style: dashed;
+    border-color: rgba(107,114,153,0.55);
+  }
+  .card.s-pendente::before{
+    background: repeating-linear-gradient(180deg, #6B7299 0 6px, transparent 6px 12px);
+  }
+
+  /* Icon circle */
+  .ic{
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 1.8px solid var(--b2d-cyan);
+    background: var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--b2d-cyan);
+  }
+  .ic svg{ width: 30px; height: 30px; }
+
+  /* Channel name */
+  .name{
+    font-size: 25px; font-weight: 700;
+    color: #E8EAF5;
+    letter-spacing: 0.01em;
+  }
+
+  /* Status pill */
+  .pill{
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 40px; padding: 0 22px;
+    border-radius: 999px;
+    border: 1.8px solid currentColor;
+    background: var(--b2d-deep-navy);
+    font-size: 15px; font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill.atencao{ color: #FFB45C; }
+  .pill.critico{ color: #FF5C8A; }
+  .pill.bom{ color: #00E1C3; }
+  .pill.pendente{ color: #6B7299; }
+
+  /* Description */
+  .desc{
+    font-size: 19px; color: var(--fg-2); line-height: 1.45;
+  }
+
+  /* Health bar */
+  .health{
+    width: 280px;
+    justify-self: end;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 16px;
+  }
+  .pct{
+    text-align: right;
+    font-size: 32px; font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    min-width: 76px;
+  }
+  .bar{
+    position: relative;
+    height: 10px;
+    background: var(--b2d-navy-lift);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar > div{
+    position: absolute; left: 0; top: 0; bottom: 0;
+    border-radius: 999px;
+  }
+  .bar.atencao > div{ background: #FFB45C; box-shadow: 0 0 12px rgba(255,180,92,0.35); }
+  .bar.critico > div{ background: #FF5C8A; box-shadow: 0 0 12px rgba(255,92,138,0.35); }
+  .bar.bom > div{ background: #00E1C3; box-shadow: 0 0 12px rgba(0,225,195,0.45); }
+  .bar.pendente > div{ background: #6B7299; }
+  .pct.atencao{ color: #FFB45C; }
+  .pct.critico{ color: #FF5C8A; }
+  .pct.bom{ color: #00E1C3; }
+  .pct.pendente{ color: #6B7299; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 82px; right: 47px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .left{ display: flex; align-items: center; gap: 0; }
+  .footer .wm .b2{ font-weight: 700; color: #fff; }
+  .footer .wm .donto{ font-weight: 400; color: #fff; }
+  .footer .sep{ color: var(--fg-2); padding: 0 8px; }
+  .footer .pipe{ color: var(--fg-3); padding: 0 12px; }
+  .footer .page{
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--b2d-dim-grey);
+  }
+</style><section class="slide" data-screen-label="03 Diagnóstico Geral · Visão 360°">
+    <div class="topbar"></div>
+
+    <h1 class="title">Diagnóstico Geral · Visão 360°</h1>
+    <div class="underline"></div>
+    <div class="sub">Visão consolidada da presença digital — saúde de cada canal analisado</div>
+    <div class="health-h"><span class="lbl">SAÚDE DO CANAL</span></div>
+
+    <div class="stack">
+
+      <!-- ====== INSTAGRAM · ATENÇÃO 55% ====== -->
+      <div class="card s-atencao">
+        <div class="ic">
+          <!-- Instagram -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="name">Instagram</div>
+        <div><span class="pill atencao">ATENÇÃO</span></div>
+        <div class="desc">Conteúdo bom, mas estrutura do perfil precisa de ajustes para conversão (bio, link, destaques).</div>
+        <div class="health"><div class="pct atencao">55%</div><div class="bar atencao"><div style="width:55%"></div></div></div>
+      </div>
+
+      <!-- ====== FACEBOOK · CRÍTICO 20% ====== -->
+      <div class="card s-critico">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </div>
+        <div class="name">Facebook</div>
+        <div><span class="pill critico">CRÍTICO</span></div>
+        <div class="desc">Não possui Página Comercial — apenas perfil pessoal. Precisa criar página para rodar Meta Ads.</div>
+        <div class="health"><div class="pct critico">20%</div><div class="bar critico"><div style="width:20%"></div></div></div>
+      </div>
+
+      <!-- ====== GOOGLE MEU NEGÓCIO · BOM 80% ====== -->
+      <div class="card s-bom">
+        <div class="ic">
+          <!-- Google G in cyan -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.2c0 5-3.4 8.8-8.8 8.8a9 9 0 1 1 0-18 8.6 8.6 0 0 1 6 2.3l-2.4 2.4a5.3 5.3 0 1 0-3.6 9.2 4.7 4.7 0 0 0 4.8-3.7H12V9.6h8.8c.1.5.2 1 .2 1.6Z"/>
+          </svg>
+        </div>
+        <div class="name">Google Meu Negócio</div>
+        <div><span class="pill bom">BOM</span></div>
+        <div class="desc">Nota 5.0, 81 avaliações, informações completas. Perfil bem estruturado.</div>
+        <div class="health"><div class="pct bom">80%</div><div class="bar bom"><div style="width:80%"></div></div></div>
+      </div>
+
+      <!-- ====== MATERIAIS · ATENÇÃO 55% ====== -->
+      <div class="card s-atencao">
+        <div class="ic">
+          <!-- Camera -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h3l2-3h8l2 3h3v11H3z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <div class="name">Materiais</div>
+        <div><span class="pill atencao">ATENÇÃO</span></div>
+        <div class="desc">Antes/depois só com afastador, falta rosto completo. Sem depoimentos em vídeo.</div>
+        <div class="health"><div class="pct atencao">55%</div><div class="bar atencao"><div style="width:55%"></div></div></div>
+      </div>
+
+      <!-- ====== SITE · PENDENTE — ====== -->
+      <div class="card s-pendente">
+        <div class="ic">
+          <!-- Globe -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+        </div>
+        <div class="name">Site</div>
+        <div><span class="pill pendente">PENDENTE</span></div>
+        <div class="desc">Não possui site próprio informado — apenas Linktree.</div>
+        <div class="health"><div class="pct pendente">—</div><div class="bar pendente"><div style="width:0%"></div></div></div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span>Aceleradora comercial</span>
+        <span class="pipe">|</span>
+        <span>Maio · 2026</span>
+      </div>
+      <div class="page">03 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s04"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    /* Fundo oficial do design system */
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  /* Top cyan accent bar */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header ----------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Main grid (3 columns) -------------------------------- */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 232px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 380px 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* -- IG mock --------------------------------------------- */
+  .phone{ display: flex; flex-direction: column; }
+  .ig{
+    flex: 1;
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 22px;
+    background: #050922;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+    font-size: 14px;
+  }
+  .ig .bar .handle{ font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 16px 8px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 22px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 6px;
+    font-size: 10px; color: var(--fg-3);
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+
+  /* -- Findings columns ------------------------------------- */
+  .findings{ display: flex; flex-direction: column; gap: 12px; }
+  .findings .head{
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 4px;
+    min-height: 36px;
+  }
+  .findings.positives .head{ color: var(--b2d-cyan); }
+  .findings.attention .head{ color: #FF7090; }
+  .findings .head .glyph{
+    width: 36px; height: 36px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  .findings.attention .head .glyph{
+    background: transparent;
+    color: #FF7090;
+    width: auto; height: auto;
+  }
+  .findings.attention .head .glyph svg{ display: block; }
+  .findings.positives .head .glyph{
+    background: rgba(0,225,195,0.16); color: var(--b2d-cyan);
+  }
+  .findings.attention .head .glyph{
+    background: rgba(255,112,144,0.16); color: #FF7090;
+  }
+
+  /* All cards identical: fixed height, fixed padding */
+  .findings .card{
+    height: 78px;
+    padding: 0 22px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .findings.attention .card .m{
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .findings.attention .card .m svg{ display: block; }
+  .findings.positives .card{
+    background: linear-gradient(180deg, rgba(0,225,195,0.06), rgba(0,225,195,0.01));
+    border: 1px solid rgba(0,225,195,0.30);
+  }
+  .findings.attention .card{
+    background: linear-gradient(180deg, rgba(255,112,144,0.06), rgba(255,112,144,0.01));
+    border: 1px solid rgba(255,112,144,0.28);
+  }
+  .findings .card .m{
+    font-weight: 800; font-size: 21px;
+    line-height: 1;
+  }
+  .findings.positives .card .m{ color: var(--b2d-cyan); }
+  .findings.attention .card .m{ color: #FF7090; }
+  .findings .card .t{
+    font-size: 20px; font-weight: 500; color: #fff;
+    line-height: 1.35;
+  }
+
+  /* -- Footer ----------------------------------------------- */
+  .footer{
+    position: absolute; left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="04 Análise IG · Estrutura (v4)">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Análise Instagram · Estrutura do Perfil</h1>
+      <div class="underline"></div>
+      <div class="sub">Avaliação técnica da estrutura do perfil para conversão de leads vindos de anúncios</div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== IG MOCK ===== -->
+      <div class="phone">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">@drsorrisos</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide04-ig"
+                        placeholder="Inserir screenshot do perfil do Instagram"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>17,6 mil</b><span>Seguidores</span></div>
+            <div><b>2.136</b><span>Seguindo</span></div>
+            <div><b>67</b><span>Posts</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== POSITIVES ===== -->
+      <div class="findings positives">
+        <div class="head"><span class="glyph">✓</span>Pontos Positivos</div>
+        <div class="card"><span class="m">✓</span><div class="t">Foto de perfil passa autoridade</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Nome bem trabalhado com especialidade</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Categoria configurada corretamente</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Bio menciona tempo de atuação (+22 anos)</div></div>
+      </div>
+
+      <!-- ===== ATTENTION ===== -->
+      <div class="findings attention">
+        <div class="head"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span>Pontos de Atenção</div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Link na bio com Linktree (caminho confuso até o WhatsApp)</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Bio sem CTA claro para conversão</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Destaques sem capas atrativas</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Falta destaques com depoimentos e provas</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Perfil não verificado</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Proporção seguindo/seguidor desfavorável (1.775 / 2.246)</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">04 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s05"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    /* Fundo oficial do design system */
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  /* Top cyan accent bar */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header ----------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Main grid (3 columns) -------------------------------- */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 232px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 380px 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* -- IG mock --------------------------------------------- */
+  .phone{ display: flex; flex-direction: column; }
+  .ig{
+    flex: 1;
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 22px;
+    background: #050922;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+    font-size: 14px;
+  }
+  .ig .bar .handle{ font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 16px 8px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 22px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 6px;
+    font-size: 10px; color: var(--fg-3);
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+
+  /* -- Findings columns ------------------------------------- */
+  .findings{ display: flex; flex-direction: column; gap: 12px; }
+  .findings .head{
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 4px;
+    min-height: 36px;
+  }
+  .findings.positives .head{ color: var(--b2d-cyan); }
+  .findings.attention .head{ color: #FF7090; }
+  .findings .head .glyph{
+    width: 36px; height: 36px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  .findings.attention .head .glyph{
+    background: transparent;
+    color: #FF7090;
+    width: auto; height: auto;
+  }
+  .findings.attention .head .glyph svg{ display: block; }
+  .findings.positives .head .glyph{
+    background: rgba(0,225,195,0.16); color: var(--b2d-cyan);
+  }
+  .findings.attention .head .glyph{
+    background: rgba(255,112,144,0.16); color: #FF7090;
+  }
+
+  /* All cards identical: fixed height, fixed padding */
+  .findings .card{
+    height: 78px;
+    padding: 0 22px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .findings.attention .card .m{
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .findings.attention .card .m svg{ display: block; }
+  .findings.positives .card{
+    background: linear-gradient(180deg, rgba(0,225,195,0.06), rgba(0,225,195,0.01));
+    border: 1px solid rgba(0,225,195,0.30);
+  }
+  .findings.attention .card{
+    background: linear-gradient(180deg, rgba(255,112,144,0.06), rgba(255,112,144,0.01));
+    border: 1px solid rgba(255,112,144,0.28);
+  }
+  .findings .card .m{
+    font-weight: 800; font-size: 21px;
+    line-height: 1;
+  }
+  .findings.positives .card .m{ color: var(--b2d-cyan); }
+  .findings.attention .card .m{ color: #FF7090; }
+  .findings .card .t{
+    font-size: 20px; font-weight: 500; color: #fff;
+    line-height: 1.35;
+  }
+
+  /* -- Footer ----------------------------------------------- */
+  .footer{
+    position: absolute; left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="05 Análise IG · Feed e Conteúdo">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Análise Instagram · Feed e Conteúdo</h1>
+      <div class="underline"></div>
+      <div class="sub">Avaliação da frequência, qualidade do conteúdo publicado e consistência visual do feed</div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== IG MOCK ===== -->
+      <div class="phone">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">@drsorrisos</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide05-ig"
+                        placeholder="Inserir screenshot do feed"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>2-3</b><span>Posts / sem.</span></div>
+            <div><b>~44</b><span>Curtidas méd.</span></div>
+            <div><b>2%</b><span>Engajamento</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== POSITIVES ===== -->
+      <div class="findings positives">
+        <div class="head"><span class="glyph">✓</span>Pontos Positivos</div>
+        <div class="card"><span class="m">✓</span><div class="t">Posts informativos de autoridade</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Feed vitrine com casos atrativos</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Conteúdo pessoal gerando conexão</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Fotos e vídeos com pacientes</div></div>
+      </div>
+
+      <!-- ===== ATTENTION ===== -->
+      <div class="findings attention">
+        <div class="head"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span>Pontos de Atenção</div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Reels sem capa personalizada — grid desorganizado</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Antes/depois só com afastador — falta rosto completo</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Falta conteúdo forte de autoridade</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Falta consistência nos stories</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem depoimentos gravados de pacientes</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">05 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s06"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    /* Fundo oficial do design system */
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  /* Top cyan accent bar */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header ----------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Main grid (3 columns) -------------------------------- */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 232px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 380px 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* -- IG mock --------------------------------------------- */
+  .phone{ display: flex; flex-direction: column; }
+  .ig{
+    flex: 1;
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 22px;
+    background: #050922;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+    font-size: 14px;
+  }
+  .ig .bar .handle{ font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 16px 8px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 22px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 6px;
+    font-size: 10px; color: var(--fg-3);
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+
+  /* -- Findings columns ------------------------------------- */
+  .findings{ display: flex; flex-direction: column; gap: 12px; }
+  .findings .head{
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 4px;
+    min-height: 36px;
+  }
+  .findings.positives .head{ color: var(--b2d-cyan); }
+  .findings.attention .head{ color: #FF7090; }
+  .findings .head .glyph{
+    width: 36px; height: 36px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  .findings.attention .head .glyph{
+    background: transparent;
+    color: #FF7090;
+    width: auto; height: auto;
+  }
+  .findings.attention .head .glyph svg{ display: block; }
+  .findings.positives .head .glyph{
+    background: rgba(0,225,195,0.16); color: var(--b2d-cyan);
+  }
+  .findings.attention .head .glyph{
+    background: rgba(255,112,144,0.16); color: #FF7090;
+  }
+
+  /* All cards identical: fixed height, fixed padding */
+  .findings .card{
+    height: 78px;
+    padding: 0 22px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .findings.attention .card .m{
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .findings.attention .card .m svg{ display: block; }
+  .findings.positives .card{
+    background: linear-gradient(180deg, rgba(0,225,195,0.06), rgba(0,225,195,0.01));
+    border: 1px solid rgba(0,225,195,0.30);
+  }
+  .findings.attention .card{
+    background: linear-gradient(180deg, rgba(255,112,144,0.06), rgba(255,112,144,0.01));
+    border: 1px solid rgba(255,112,144,0.28);
+  }
+  .findings .card .m{
+    font-weight: 800; font-size: 21px;
+    line-height: 1;
+  }
+  .findings.positives .card .m{ color: var(--b2d-cyan); }
+  .findings.attention .card .m{ color: #FF7090; }
+  .findings .card .t{
+    font-size: 20px; font-weight: 500; color: #fff;
+    line-height: 1.35;
+  }
+
+  /* -- Footer ----------------------------------------------- */
+  .footer{
+    position: absolute; left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="06 Análise Facebook">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Análise Facebook</h1>
+      <div class="underline"></div>
+      <div class="sub">Status da presença no Facebook e impacto direto na capacidade de rodar Meta Ads</div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== FB MOCK ===== -->
+      <div class="phone">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">Dr. Cristiano Togni</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide06-fb"
+                        placeholder="Inserir screenshot do perfil Facebook"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>3 mil</b><span>Amigos</span></div>
+            <div><b>Pessoal</b><span>Tipo de perfil</span></div>
+            <div><b>Lajeado/RS</b><span>Localização</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== POSITIVES ===== -->
+      <div class="findings positives">
+        <div class="head"><span class="glyph">✓</span>Pontos Positivos</div>
+        <div class="card"><span class="m">✓</span><div class="t">3 mil amigos — boa rede de contatos</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Cross-post do Instagram (conteúdo replicado)</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Engajamento razoável — 28 reações · 1,2k views</div></div>
+      </div>
+
+      <!-- ===== ATTENTION ===== -->
+      <div class="findings attention">
+        <div class="head"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span>Pontos de Atenção</div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Não tem Página Comercial — é perfil pessoal <b style="color:#FF7090; font-weight:800">(CRÍTICO)</b></div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Não pode rodar Meta Ads sem Página Comercial</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem botão de ação — WhatsApp ou agendamento</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem avaliações de pacientes</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem horários e informações comerciais</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Foto de capa genérica — sem branding</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">06 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s07"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    /* Fundo oficial do design system */
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  /* Top cyan accent bar */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header ----------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Main grid (3 columns) -------------------------------- */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 232px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 380px 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* -- IG mock --------------------------------------------- */
+  .phone{ display: flex; flex-direction: column; }
+  .ig{
+    flex: 1;
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 22px;
+    background: #050922;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+    font-size: 14px;
+  }
+  .ig .bar .handle{ font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 16px 8px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 22px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 6px;
+    font-size: 10px; color: var(--fg-3);
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+
+  /* -- Findings columns ------------------------------------- */
+  .findings{ display: flex; flex-direction: column; gap: 12px; }
+  .findings .head{
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 4px;
+    min-height: 36px;
+  }
+  .findings.positives .head{ color: var(--b2d-cyan); }
+  .findings.attention .head{ color: #FF7090; }
+  .findings .head .glyph{
+    width: 36px; height: 36px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  .findings.attention .head .glyph{
+    background: transparent;
+    color: #FF7090;
+    width: auto; height: auto;
+  }
+  .findings.attention .head .glyph svg{ display: block; }
+  .findings.positives .head .glyph{
+    background: rgba(0,225,195,0.16); color: var(--b2d-cyan);
+  }
+  .findings.attention .head .glyph{
+    background: rgba(255,112,144,0.16); color: #FF7090;
+  }
+
+  /* All cards identical: fixed height, fixed padding */
+  .findings .card{
+    height: 78px;
+    padding: 0 22px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .findings.attention .card .m{
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .findings.attention .card .m svg{ display: block; }
+  .findings.positives .card{
+    background: linear-gradient(180deg, rgba(0,225,195,0.06), rgba(0,225,195,0.01));
+    border: 1px solid rgba(0,225,195,0.30);
+  }
+  .findings.attention .card{
+    background: linear-gradient(180deg, rgba(255,112,144,0.06), rgba(255,112,144,0.01));
+    border: 1px solid rgba(255,112,144,0.28);
+  }
+  .findings .card .m{
+    font-weight: 800; font-size: 21px;
+    line-height: 1;
+  }
+  .findings.positives .card .m{ color: var(--b2d-cyan); }
+  .findings.attention .card .m{ color: #FF7090; }
+  .findings .card .t{
+    font-size: 20px; font-weight: 500; color: #fff;
+    line-height: 1.35;
+  }
+
+  /* -- Footer ----------------------------------------------- */
+  .footer{
+    position: absolute; left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="07 Análise Google Meu Negócio">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Análise Google Meu Negócio</h1>
+      <div class="underline"></div>
+      <div class="sub">O canal melhor configurado da clínica — base sólida para escala orgânica e tráfego pago</div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== GMN MOCK ===== -->
+      <div class="phone">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">Clínica Cristiano Togni</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide07-gmn"
+                        placeholder="Inserir screenshot do Google Meu Negócio"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>5,0 ★</b><span>Nota média</span></div>
+            <div><b>81</b><span>Avaliações</span></div>
+            <div><b>Sim ✓</b><span>Reivindicado</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== POSITIVES ===== -->
+      <div class="findings positives">
+        <div class="head"><span class="glyph">✓</span>Pontos Positivos</div>
+        <div class="card"><span class="m">✓</span><div class="t">Bom volume de avaliações — 81, positivas</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Nota 5,0 — excelente reputação</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Informações de contato completas</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Horário de funcionamento configurado</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Descrição com palavras estratégicas</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Redes sociais conectadas (Instagram)</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Perfil reivindicado e verificado</div></div>
+      </div>
+
+      <!-- ===== ATTENTION ===== -->
+      <div class="findings attention">
+        <div class="head"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span>Pontos de Atenção</div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Verificar se avaliações estão sendo respondidas</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Verificar atualização frequente de fotos</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Verificar categorias de serviços selecionadas</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">07 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s08"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    /* Fundo oficial do design system */
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  /* Top cyan accent bar */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header ----------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Main grid (3 columns) -------------------------------- */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 232px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 380px 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* -- IG mock --------------------------------------------- */
+  .phone{ display: flex; flex-direction: column; }
+  .ig{
+    flex: 1;
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 22px;
+    background: #050922;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+    font-size: 14px;
+  }
+  .ig .bar .handle{ font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 16px 8px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 22px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 6px;
+    font-size: 10px; color: var(--fg-3);
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+
+  /* -- Materials mosaic ------------------------------------ */
+  .mosaic-wrap{
+    flex: 1;
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 22px;
+    background: #050922;
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .mosaic-wrap .head{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 6px 0;
+  }
+  .mosaic-wrap .head .handle{ font-weight: 700; color: #fff; font-size: 14px; }
+  .mosaic-wrap .head .meta{ color: var(--fg-3); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .mosaic{
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .mosaic image-slot{
+    width: 100%; height: 100%;
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* -- Findings columns ------------------------------------- */
+  .findings{ display: flex; flex-direction: column; gap: 12px; }
+  .findings .head{
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 4px;
+    min-height: 36px;
+  }
+  .findings.positives .head{ color: var(--b2d-cyan); }
+  .findings.attention .head{ color: #FF7090; }
+  .findings .head .glyph{
+    width: 36px; height: 36px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  .findings.attention .head .glyph{
+    background: transparent;
+    color: #FF7090;
+    width: auto; height: auto;
+  }
+  .findings.attention .head .glyph svg{ display: block; }
+  .findings.positives .head .glyph{
+    background: rgba(0,225,195,0.16); color: var(--b2d-cyan);
+  }
+  .findings.attention .head .glyph{
+    background: rgba(255,112,144,0.16); color: #FF7090;
+  }
+
+  /* All cards identical: fixed height, fixed padding */
+  .findings .card{
+    height: 78px;
+    padding: 0 22px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .findings.attention .card .m{
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .findings.attention .card .m svg{ display: block; }
+  .findings.positives .card{
+    background: linear-gradient(180deg, rgba(0,225,195,0.06), rgba(0,225,195,0.01));
+    border: 1px solid rgba(0,225,195,0.30);
+  }
+  .findings.attention .card{
+    background: linear-gradient(180deg, rgba(255,112,144,0.06), rgba(255,112,144,0.01));
+    border: 1px solid rgba(255,112,144,0.28);
+  }
+  .findings .card .m{
+    font-weight: 800; font-size: 21px;
+    line-height: 1;
+  }
+  .findings.positives .card .m{ color: var(--b2d-cyan); }
+  .findings.attention .card .m{ color: #FF7090; }
+  .findings .card .t{
+    font-size: 20px; font-weight: 500; color: #fff;
+    line-height: 1.35;
+  }
+
+  /* -- Footer ----------------------------------------------- */
+  .footer{
+    position: absolute; left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="08 Análise de Materiais">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Análise de Materiais</h1>
+      <div class="underline"></div>
+      <div class="sub">Precisa produzir material complementar antes de rodar anúncios de alto impacto</div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== MATERIAIS MOCK ===== -->
+      <div class="phone">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">Amostra de materiais</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide08-mat"
+                        placeholder="Inserir amostra dos materiais do cliente"
+                        shape="rect"></image-slot>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== POSITIVES ===== -->
+      <div class="findings positives">
+        <div class="head"><span class="glyph">✓</span>Pontos Positivos</div>
+        <div class="card"><span class="m">✓</span><div class="t">Fotos profissionais do doutor</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Antes e depois do sorriso</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Fotos e vídeos com pacientes</div></div>
+        <div class="card"><span class="m">✓</span><div class="t">Materiais gravados na vertical (Reels)</div></div>
+      </div>
+
+      <!-- ===== ATTENTION ===== -->
+      <div class="findings attention">
+        <div class="head"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span>Pontos de Atenção</div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Antes/depois limitados — só afastador, falta rosto</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Sem depoimentos gravados em vídeo</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Pouca variedade de material — foco em dental</div></div>
+        <div class="card"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 20H2L12 2Z" fill="#FF7090"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#050922"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#050922"/></svg></span><div class="t">Falta fotos profissionais da clínica</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">08 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s09"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* -- Header --------------------------------------------- */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* -- Table ---------------------------------------------- */
+  .tableWrap{
+    position: absolute;
+    left: 96px;
+    right: 540px;
+    top: 210px;
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .row{
+    display: grid;
+    grid-template-columns: 230px repeat(4, 1fr);
+    align-items: center;
+  }
+  .cell{
+    padding: 11px 14px;
+    border-right: 1px solid var(--b2d-line);
+    font-size: 20px;
+    color: var(--fg-2);
+    line-height: 1.25;
+    min-height: 62px;
+    display: flex; align-items: center;
+    white-space: nowrap;
+  }
+  .cell:last-child{ border-right: none; }
+
+  /* Header row */
+  .row.head{
+    background: linear-gradient(180deg, rgba(0,225,195,0.10), rgba(0,225,195,0.02));
+    border-bottom: 1px solid rgba(0,225,195,0.3);
+  }
+  .row.head .cell{
+    padding: 14px 14px;
+    min-height: 72px;
+    font-weight: 700;
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .row.head .cell.crit{
+    color: var(--b2d-cool-grey);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .row.head .handle{ display: block; font-size: 16px; line-height: 1.2; }
+  .row.head .tag{
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 10px; font-weight: 600;
+    color: var(--b2d-cool-grey);
+    letter-spacing: 0.05em;
+  }
+  .row.head .cell.client .handle{ color: var(--b2d-cyan); }
+  .row.head .cell.client .tag{ color: var(--b2d-cyan); opacity: 0.75; }
+
+  /* Body rows */
+  .row.body:nth-child(odd){
+    background: rgba(255,255,255,0.018);
+  }
+  .row.
+  .row.body:last-child{ border-bottom: none; }
+  .row.body .cell:first-child{
+    font-weight: 700;
+    color: #E8EAF5;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .row.body .cell.client{
+    background: rgba(0,225,195,0.04);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* status flags inside cells */
+  .ok{ color: var(--b2d-cyan); font-weight: 700; }
+  .no{ color: #FF7090; font-weight: 700; }
+  .meh{ color: #FFB45C; font-weight: 700; }
+
+  /* Trend arrows on competitor cells */
+  .trend{
+    display: inline-flex; align-items: center;
+    margin-left: 8px;
+    font-size: 13px; font-weight: 800;
+    line-height: 1;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .trend.up{ color: #FF7090; background: rgba(255,112,144,0.14); }
+  .trend.up::before{ content: '▲'; font-size: 10px; margin-right: 3px; }
+  .trend.upx2{ color: #FF7090; background: rgba(255,112,144,0.18); }
+  .trend.upx2::before{ content: '▲▲'; font-size: 9px; margin-right: 3px; letter-spacing: -1px; }
+  .trend.eq{ color: var(--fg-3); background: rgba(255,255,255,0.04); }
+  .trend.eq::before{ content: '—'; font-size: 11px; margin-right: 0; font-weight: 900; }
+
+  /* -- Resumo box (lateral) -------------------------------- */
+  .resumo{
+    position: absolute;
+    right: 96px;
+    top: 210px;
+    bottom: 90px;
+    width: 420px;
+    background: linear-gradient(180deg, rgba(0,225,195,0.10), rgba(0,225,195,0.02));
+    border: 1px solid rgba(0,225,195,0.32);
+    border-radius: 16px;
+    padding: 28px 28px;
+    z-index: 2;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .resumo::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 28px; bottom: 28px;
+    width: 5px;
+    background: var(--b2d-cyan);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 14px rgba(0,225,195,0.5);
+  }
+  .resumo .lbl{
+    font-size: 15px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .resumo .lbl::before{
+    content: '';
+    display: inline-block;
+    width: 24px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(0,225,195,0.6);
+  }
+  .resumo .txt{
+    font-size: 22px; color: var(--fg-1); line-height: 1.5;
+  }
+  .resumo .txt b{ color: var(--b2d-cyan); font-weight: 700; }
+  .resumo .takeaway{
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(0,225,195,0.20);
+    font-size: 18px; color: var(--fg-1);
+    line-height: 1.5;
+  }
+  .resumo .takeaway b{ color: #fff; }
+  .resumo .txt b{ color: #fff; font-weight: 700; }
+
+  /* -- Footer --------------------------------------------- */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="09 Benchmark · Concorrentes">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Benchmark · Concorrentes diretos</h1>
+      <div class="underline"></div>
+      <div class="sub">Comparativo da clínica vs. três referências do segmento — volume, qualidade e prova social</div>
+    </div>
+
+    <div class="tableWrap">
+      <div class="row head">
+        <div class="cell crit">Critério</div>
+        <div class="cell client"><div><span class="handle">Dr. Cristiano</span><span class="tag">Cliente</span></div></div>
+        <div class="cell"><div><span class="handle">@odesclean_odontologia</span><span class="tag">Concorrente</span></div></div>
+        <div class="cell"><div><span class="handle">@draevelineleite</span><span class="tag">Concorrente · referência</span></div></div>
+        <div class="cell"><div><span class="handle">@dr.tiagoaugusto</span><span class="tag">Concorrente</span></div></div>
+      </div>
+
+      <div class="row body">
+        <div class="cell">Seguidores</div>
+        <div class="cell client">2.246</div>
+        <div class="cell">2.446<span class="trend up">+9%</span></div>
+        <div class="cell">17.000<span class="trend upx2">+657%</span></div>
+        <div class="cell">5.843<span class="trend up">+160%</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Posts</div>
+        <div class="cell client">153</div>
+        <div class="cell">318<span class="trend up">+108%</span></div>
+        <div class="cell">4.316<span class="trend upx2">+2.721%</span></div>
+        <div class="cell">574<span class="trend up">+275%</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Frequência</div>
+        <div class="cell client"><span class="meh">2-3 / sem.</span></div>
+        <div class="cell">Alta<span class="trend up"></span></div>
+        <div class="cell">Muito alta<span class="trend upx2"></span></div>
+        <div class="cell">Alta<span class="trend up"></span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Qualidade do feed</div>
+        <div class="cell client"><span class="meh">3 / 5</span></div>
+        <div class="cell">4 / 5<span class="trend up">+33%</span></div>
+        <div class="cell">5 / 5<span class="trend upx2">+67%</span></div>
+        <div class="cell">4 / 5<span class="trend up">+33%</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Antes / depois</div>
+        <div class="cell client"><span class="meh">Sim (afastador)</span></div>
+        <div class="cell">Sim<span class="trend eq"></span></div>
+        <div class="cell">Sim (rosto)<span class="trend up"></span></div>
+        <div class="cell">Sim<span class="trend eq"></span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Depoimentos</div>
+        <div class="cell client"><span class="no">Não</span></div>
+        <div class="cell"><span class="ok">Sim</span></div>
+        <div class="cell"><span class="ok">Sim</span></div>
+        <div class="cell"><span class="ok">Sim</span></div>
+      </div>
+      <div class="row body">
+        <div class="cell">Google Meu Negócio</div>
+        <div class="cell client"><span class="ok">5,0 (81 aval.)</span></div>
+        <div class="cell">5,0 (81 aval.)<span class="trend eq"></span></div>
+        <div class="cell">[Verificar]</div>
+        <div class="cell">[Verificar]</div>
+      </div>
+      <div class="row body">
+        <div class="cell">Identidade visual</div>
+        <div class="cell client"><span class="no">Inconsistente</span></div>
+        <div class="cell">Consistente</div>
+        <div class="cell"><span class="ok">Muito consistente</span></div>
+        <div class="cell">Consistente</div>
+      </div>
+    </div>
+
+    <div class="resumo">
+      <div class="lbl">Resumo</div>
+      <div class="txt">O cliente tem <b>base sólida de experiência (+22 anos)</b> e <b>Google Meu Negócio excelente</b>, mas está significativamente atrás dos concorrentes em <b>volume de conteúdo, organização visual e prova social</b>.</div>
+      <div class="takeaway"><b>@draevelineleite</b> é a referência mais forte — 17 mil seguidores e identidade visual muito profissional.</div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">09 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s10"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Spirograph background */
+  .spirograph{
+    position: absolute;
+    inset: 200px 0 80px 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0.45;
+    z-index: 1;
+  }
+  .spirograph svg{ width: 60%; height: 100%; max-height: 720px; }
+
+  /* Dotted curved connectors from hub to each card */
+  .connectors{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .connectors svg{ width: 100%; height: 100%; }
+  .connectors path{
+    stroke: rgba(0,225,195,0.55);
+    stroke-width: 1.3;
+    stroke-dasharray: 4 8;
+    fill: none;
+  }
+  .connectors .node{ fill: var(--b2d-cyan); }
+  .connectors .pulse{
+    fill: var(--b2d-cyan); opacity: 0.45;
+  }
+
+  /* Card columns now absolutely positioned in a circle around the hub */
+  .grid{
+    position: absolute;
+    left: 0; right: 0;
+    top: 220px; bottom: 80px;
+    z-index: 2;
+  }
+
+  /* Each card is individually positioned for a radial layout */
+  .card{
+    position: absolute;
+    width: 480px;
+    padding: 22px 30px;
+    background: linear-gradient(135deg, rgba(10,14,46,0.85), rgba(15,26,79,0.55));
+    border: 1.5px solid rgba(0,225,195,0.45);
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column;
+    box-shadow:
+      inset 0 0 24px rgba(0,225,195,0.07),
+      0 12px 30px -16px rgba(0,0,0,0.6);
+  }
+  .card.left{
+    border-radius: 18px 6px 6px 18px;
+    left: 96px;
+  }
+  .card.right{
+    border-radius: 6px 18px 18px 6px;
+    right: 96px;
+    text-align: right;
+  }
+  .card.c1{ top: 0;    left: 140px; }
+  .card.c2{ top: 0;    right: 140px; }
+  .card.c3{ top: 280px; left: 110px; }
+  .card.c4{ top: 280px; right: 110px; }
+  .card.c5{ top: 560px; left: 140px; }
+  .card.c6{ top: 560px; right: 140px; }
+
+  /* Number badge — sits on the inner edge of the card, on the connector line */
+  .badge{
+    position: absolute;
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 80%);
+    border: 2px solid var(--b2d-cyan);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--b2d-cyan);
+    font-size: 40px; font-weight: 800;
+    line-height: 1;
+    box-shadow:
+      0 0 36px rgba(0,225,195,0.6),
+      inset 0 0 14px rgba(0,225,195,0.22);
+    z-index: 5;
+  }
+  .card.left .badge{
+    right: -46px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .card.right .badge{
+    left: -46px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .card .h{
+    display: flex; align-items: center;
+    margin-bottom: 8px;
+  }
+  .card .ttl{
+    font-size: 30px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    flex: 1;
+  }
+  .card.right .ttl{ text-align: right; }
+  .card ul{
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card li{
+    font-size: 19px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    padding-left: 18px;
+    position: relative;
+  }
+  .card li::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--b2d-cyan);
+    box-shadow: 0 0 6px rgba(0,225,195,0.7);
+  }
+  .card.right li{
+    padding-left: 0;
+    padding-right: 18px;
+  }
+  .card.right li::before{
+    left: auto; right: 0;
+  }
+  .card li b{ color: #fff; font-weight: 700; }
+
+  /* Center (avatar) absolutely positioned in middle of grid */
+  .center{
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+    z-index: 3;
+  }
+
+  /* Center column */
+  .center{
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+  }
+  .center .avatar{
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 75%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      0 0 0 1px rgba(0,225,195,0.55),
+      0 0 70px rgba(0,225,195,0.45),
+      inset 0 0 30px rgba(0,225,195,0.12);
+    position: relative;
+  }
+  .center .avatar::before{
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,225,195,0.35);
+    pointer-events: none;
+  }
+  .center .avatar svg{ width: 124px; height: 124px; }
+  .center .name{
+    text-align: center;
+  }
+  .center .name .who{
+    font-size: 22px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .center .name .meta{
+    font-size: 11px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .center .ticket{
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0,225,195,0.10);
+    border: 1px solid rgba(0,225,195,0.35);
+    font-size: 12px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.04em;
+  }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; color: #fff; }
+  .footer .sep{ color: var(--fg-2); padding: 0 8px; }
+  .footer .pipe{ color: var(--fg-3); padding: 0 12px; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="Persona A · Lentes">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Persona · A quem vamos anunciar</h1>
+      <div class="underline"></div>
+      <div class="sub">Mapa de empatia da paciente ideal — o que ela pensa, ouve, vê, faz e diz no caminho até decidir</div>
+    </div>
+
+    <!-- Spirograph background -->
+    <div class="spirograph">
+      <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="rgba(74,108,247,0.40)" stroke-width="0.28">
+          <ellipse cx="0" cy="0" rx="85" ry="35"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(15)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(30)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(45)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(60)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(75)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(90)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(105)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(120)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(135)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(150)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(165)"/>
+        </g>
+        <g fill="none" stroke="rgba(0,225,195,0.28)" stroke-width="0.22">
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(7)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(22)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(37)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(52)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(67)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(82)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Curved dotted connectors -->
+    <div class="connectors">
+      <svg viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <!-- left side · lines end at hub-facing edge of badges -->
+        <path d="M 666 296 Q 800 410, 960 540"/>
+        <path d="M 636 580 Q 800 558, 960 540"/>
+        <path d="M 666 858 Q 800 680, 960 540"/>
+        <!-- right side · lines end at hub-facing edge of badges -->
+        <path d="M 1254 296 Q 1120 410, 960 540"/>
+        <path d="M 1284 580 Q 1120 558, 960 540"/>
+        <path d="M 1254 858 Q 1120 680, 960 540"/>
+      </svg>
+    </div>
+
+    <div class="grid">
+
+      <!-- 6 cards arranged radially around the hub -->
+      <div class="card left c1">
+        <div class="badge">1</div>
+        <div class="h"><div class="ttl">Quem é ela</div></div>
+        <ul>
+          <li>Designer freelancer, 32 anos, 1 filho</li>
+          <li>Renda <b>R$ 8-12 k/mês</b></li>
+          <li>Vida ativa nas redes sociais</li>
+        </ul>
+      </div>
+
+      <div class="card right c2">
+        <div class="badge">2</div>
+        <div class="h"><div class="ttl">O que ela precisa</div></div>
+        <ul>
+          <li>Melhorar o sorriso para fotos e eventos</li>
+          <li>Harmonia estética <b>sem ser invasiva</b></li>
+          <li>Resultado discreto que ninguém perceba ser feito</li>
+        </ul>
+      </div>
+
+      <div class="card left c3">
+        <div class="badge">3</div>
+        <div class="h"><div class="ttl">O que ela vê & ouve</div></div>
+        <ul>
+          <li>Influencers com lentes salvando o sorriso</li>
+          <li>Reels de antes/depois no Instagram</li>
+          <li>Amigas comentando sobre quem fez</li>
+        </ul>
+      </div>
+
+      <div class="card right c4">
+        <div class="badge">4</div>
+        <div class="h"><div class="ttl">Dores & medos</div></div>
+        <ul>
+          <li>Medo de ficar com sorriso <b>fake</b></li>
+          <li>Receio da dor durante o procedimento</li>
+          <li>Perder a naturalidade do sorriso atual</li>
+        </ul>
+      </div>
+
+      <div class="card left c5">
+        <div class="badge">5</div>
+        <div class="h"><div class="ttl">O que ela faz</div></div>
+        <ul>
+          <li>Salva referências no Instagram por meses</li>
+          <li>Compara <b>antes/depois</b> de várias clínicas</li>
+          <li>Prefere agendar pelo WhatsApp</li>
+        </ul>
+      </div>
+
+      <div class="card right c6">
+        <div class="badge">6</div>
+        <div class="h"><div class="ttl">O que ela diz</div></div>
+        <ul>
+          <li>"Quero algo bem <b>discreto e natural</b>"</li>
+          <li>"Vi tantas lentes ruins por aí"</li>
+          <li>"Tem que ficar perfeito nas fotos"</li>
+        </ul>
+      </div>
+
+      <!-- Center column -->
+      <div class="center">
+        <div class="avatar">
+          <svg viewBox="0 0 140 140" fill="none">
+            <circle cx="70" cy="50" r="28" stroke="var(--b2d-cyan)" stroke-width="3.5" fill="none"/>
+            <path d="M 16 124 C 16 94, 40 80, 70 80 C 100 80, 124 94, 124 124"
+                  stroke="var(--b2d-cyan)" stroke-width="3.5"
+                  fill="none" stroke-linecap="round"/>
+            <path d="M 82 32 Q 90 40, 88 56"
+                  stroke="var(--b2d-cyan)" stroke-width="2.5"
+                  fill="none" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+        </div>
+        <div class="name">
+          <div class="who">Mariana, 32</div>
+          <div class="meta">Designer · Curitiba</div>
+        </div>
+        <div class="ticket">Persona A · Lentes · Ticket R$ 3-8k</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div>
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span>Aceleradora comercial</span>
+        <span class="pipe">|</span>
+        <span>Maio · 2026</span>
+      </div>
+      <div class="page">PERSONA A · LENTES</div>
+    </div>
+  </section></template>
+<template id="t-s11"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Spirograph background */
+  .spirograph{
+    position: absolute;
+    inset: 200px 0 80px 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0.45;
+    z-index: 1;
+  }
+  .spirograph svg{ width: 60%; height: 100%; max-height: 720px; }
+
+  /* Dotted curved connectors from hub to each card */
+  .connectors{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .connectors svg{ width: 100%; height: 100%; }
+  .connectors path{
+    stroke: rgba(0,225,195,0.55);
+    stroke-width: 1.3;
+    stroke-dasharray: 4 8;
+    fill: none;
+  }
+  .connectors .node{ fill: var(--b2d-cyan); }
+  .connectors .pulse{
+    fill: var(--b2d-cyan); opacity: 0.45;
+  }
+
+  /* Card columns now absolutely positioned in a circle around the hub */
+  .grid{
+    position: absolute;
+    left: 0; right: 0;
+    top: 220px; bottom: 80px;
+    z-index: 2;
+  }
+
+  /* Each card is individually positioned for a radial layout */
+  .card{
+    position: absolute;
+    width: 480px;
+    padding: 22px 30px;
+    background: linear-gradient(135deg, rgba(10,14,46,0.85), rgba(15,26,79,0.55));
+    border: 1.5px solid rgba(0,225,195,0.45);
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column;
+    box-shadow:
+      inset 0 0 24px rgba(0,225,195,0.07),
+      0 12px 30px -16px rgba(0,0,0,0.6);
+  }
+  .card.left{
+    border-radius: 18px 6px 6px 18px;
+    left: 96px;
+  }
+  .card.right{
+    border-radius: 6px 18px 18px 6px;
+    right: 96px;
+    text-align: right;
+  }
+  .card.c1{ top: 0;    left: 140px; }
+  .card.c2{ top: 0;    right: 140px; }
+  .card.c3{ top: 280px; left: 110px; }
+  .card.c4{ top: 280px; right: 110px; }
+  .card.c5{ top: 560px; left: 140px; }
+  .card.c6{ top: 560px; right: 140px; }
+
+  /* Number badge — sits on the inner edge of the card, on the connector line */
+  .badge{
+    position: absolute;
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 80%);
+    border: 2px solid var(--b2d-cyan);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--b2d-cyan);
+    font-size: 40px; font-weight: 800;
+    line-height: 1;
+    box-shadow:
+      0 0 36px rgba(0,225,195,0.6),
+      inset 0 0 14px rgba(0,225,195,0.22);
+    z-index: 5;
+  }
+  .card.left .badge{
+    right: -46px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .card.right .badge{
+    left: -46px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .card .h{
+    display: flex; align-items: center;
+    margin-bottom: 8px;
+  }
+  .card .ttl{
+    font-size: 30px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    flex: 1;
+  }
+  .card.right .ttl{ text-align: right; }
+  .card ul{
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card li{
+    font-size: 19px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    padding-left: 18px;
+    position: relative;
+  }
+  .card li::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--b2d-cyan);
+    box-shadow: 0 0 6px rgba(0,225,195,0.7);
+  }
+  .card.right li{
+    padding-left: 0;
+    padding-right: 18px;
+  }
+  .card.right li::before{
+    left: auto; right: 0;
+  }
+  .card li b{ color: #fff; font-weight: 700; }
+
+  /* Center (avatar) absolutely positioned in middle of grid */
+  .center{
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+    z-index: 3;
+  }
+
+  /* Center column */
+  .center{
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+  }
+  .center .avatar{
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 75%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      0 0 0 1px rgba(0,225,195,0.55),
+      0 0 70px rgba(0,225,195,0.45),
+      inset 0 0 30px rgba(0,225,195,0.12);
+    position: relative;
+  }
+  .center .avatar::before{
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,225,195,0.35);
+    pointer-events: none;
+  }
+  .center .avatar svg{ width: 124px; height: 124px; }
+  .center .name{
+    text-align: center;
+  }
+  .center .name .who{
+    font-size: 22px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .center .name .meta{
+    font-size: 11px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .center .ticket{
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0,225,195,0.10);
+    border: 1px solid rgba(0,225,195,0.35);
+    font-size: 12px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.04em;
+  }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; color: #fff; }
+  .footer .sep{ color: var(--fg-2); padding: 0 8px; }
+  .footer .pipe{ color: var(--fg-3); padding: 0 12px; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="Persona B · Prótese Protocolo">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Persona · A quem vamos anunciar</h1>
+      <div class="underline"></div>
+      <div class="sub">Mapa de empatia da paciente ideal — o que ela pensa, ouve, vê, faz e diz no caminho até decidir</div>
+    </div>
+
+    <!-- Spirograph background -->
+    <div class="spirograph">
+      <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="rgba(74,108,247,0.40)" stroke-width="0.28">
+          <ellipse cx="0" cy="0" rx="85" ry="35"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(15)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(30)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(45)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(60)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(75)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(90)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(105)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(120)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(135)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(150)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(165)"/>
+        </g>
+        <g fill="none" stroke="rgba(0,225,195,0.28)" stroke-width="0.22">
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(7)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(22)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(37)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(52)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(67)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(82)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Curved dotted connectors -->
+    <div class="connectors">
+      <svg viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <!-- left side · lines end at hub-facing edge of badges -->
+        <path d="M 666 296 Q 800 410, 960 540"/>
+        <path d="M 636 580 Q 800 558, 960 540"/>
+        <path d="M 666 858 Q 800 680, 960 540"/>
+        <!-- right side · lines end at hub-facing edge of badges -->
+        <path d="M 1254 296 Q 1120 410, 960 540"/>
+        <path d="M 1284 580 Q 1120 558, 960 540"/>
+        <path d="M 1254 858 Q 1120 680, 960 540"/>
+      </svg>
+    </div>
+
+    <div class="grid">
+
+      <!-- 6 cards arranged radially around the hub -->
+      <div class="card left c1">
+        <div class="badge">1</div>
+        <div class="h"><div class="ttl">Quem é ele</div></div>
+        <ul>
+          <li>Empresário, 58 anos, casado, filhos adultos</li>
+          <li>Renda <b>R$ 25-50 k/mês</b></li>
+          <li>Frequenta reuniões e eventos profissionais</li>
+        </ul>
+      </div>
+
+      <div class="card right c2">
+        <div class="badge">2</div>
+        <div class="h"><div class="ttl">O que ele precisa</div></div>
+        <ul>
+          <li>Recuperar a mastigação sem desconforto</li>
+          <li>Sair com solução <b>definitiva</b>, sem ajustes constantes</li>
+          <li>Sorriso que passa segurança em reuniões</li>
+        </ul>
+      </div>
+
+      <div class="card left c3">
+        <div class="badge">3</div>
+        <div class="h"><div class="ttl">O que ele vê & ouve</div></div>
+        <ul>
+          <li>Indicações diretas de amigos e colegas</li>
+          <li>Anúncios de clínicas premium em Google Ads</li>
+          <li>Depoimentos no YouTube e em consultórios</li>
+        </ul>
+      </div>
+
+      <div class="card right c4">
+        <div class="badge">4</div>
+        <div class="h"><div class="ttl">Dores & medos</div></div>
+        <ul>
+          <li>Medo de <b>dor</b> e da cirurgia em si</li>
+          <li>Prazo longo de tratamento (6 a 12 meses)</li>
+          <li>Gastar e o implante não vingar / falhar</li>
+        </ul>
+      </div>
+
+      <div class="card left c5">
+        <div class="badge">5</div>
+        <div class="h"><div class="ttl">O que ele faz</div></div>
+        <ul>
+          <li>Pede opinião a <b>2-3 dentistas</b> antes de decidir</li>
+          <li>Pesquisa clínica + currículo do profissional no Google</li>
+          <li>Pondera por meses antes de fechar</li>
+        </ul>
+      </div>
+
+      <div class="card right c6">
+        <div class="badge">6</div>
+        <div class="h"><div class="ttl">O que ele diz</div></div>
+        <ul>
+          <li>"Preciso de algo <b>definitivo</b>, não quero mexer mais"</li>
+          <li>"Já passei por procedimento ruim antes"</li>
+          <li>"Vou onde meu médico de confiança indicou"</li>
+        </ul>
+      </div>
+
+      <!-- Center column -->
+      <div class="center">
+        <div class="avatar">
+          <svg viewBox="0 0 140 140" fill="none">
+            <circle cx="70" cy="50" r="28" stroke="var(--b2d-cyan)" stroke-width="3.5" fill="none"/>
+            <path d="M 16 124 C 16 94, 40 80, 70 80 C 100 80, 124 94, 124 124"
+                  stroke="var(--b2d-cyan)" stroke-width="3.5"
+                  fill="none" stroke-linecap="round"/>
+            <path d="M 82 32 Q 90 40, 88 56"
+                  stroke="var(--b2d-cyan)" stroke-width="2.5"
+                  fill="none" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+        </div>
+        <div class="name">
+          <div class="who">João, 58</div>
+          <div class="meta">Empresário · Curitiba</div>
+        </div>
+        <div class="ticket">Persona B · Prótese protocolo · Ticket R$ 20-40k</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div>
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span>Aceleradora comercial</span>
+        <span class="pipe">|</span>
+        <span>Maio · 2026</span>
+      </div>
+      <div class="page">PERSONA B · PRÓTESE PROTOCOLO</div>
+    </div>
+  </section></template>
+<template id="t-s12"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Grid · 2 cards side by side */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 220px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* Reference card */
+  .ref{
+    position: relative;
+    background: rgba(10,14,46,0.65);
+    border: 1.5px solid rgba(0,225,195,0.45);
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+
+  /* IG mock side */
+  .ig{
+    background: #050922;
+    display: flex; flex-direction: column;
+    border-right: 1px solid var(--b2d-line-strong);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+  }
+  .ig .bar .handle{
+    font-size: 16px; font-weight: 700; color: #fff;
+    letter-spacing: -0.005em;
+  }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 14px 6px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 18px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 5px;
+    font-size: 9px; color: var(--fg-3);
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+
+  /* Right side · content */
+  .info{
+    padding: 26px 30px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+  }
+  .info .nm{
+    font-size: 22px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .info .niche{
+    font-size: 12px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .info .section{
+    margin-top: 4px;
+  }
+  .info .section .lbl{
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 8px;
+  }
+  .info .section .lbl::before{
+    content: '';
+    display: inline-block;
+    width: 18px; height: 3px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(0,225,195,0.6);
+  }
+  .info ul{
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .info li{
+    font-size: 15px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    padding-left: 16px;
+    position: relative;
+  }
+  .info li::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--b2d-cyan);
+    box-shadow: 0 0 6px rgba(0,225,195,0.6);
+  }
+  .info li b{ color: #fff; font-weight: 700; }
+
+  .info .takeaway{
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,225,195,0.20);
+    font-size: 14px; color: #fff;
+    line-height: 1.5;
+  }
+  .info .takeaway b{ color: var(--b2d-cyan); font-weight: 800; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="Referências · Perfis que o cliente admira">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Referências · Perfis que o cliente admira</h1>
+      <div class="underline"></div>
+      <div class="sub">Profissionais de odontologia que servem de inspiração — e o que vamos trazer dessas referências para a clínica</div>
+    </div>
+
+    <div class="grid">
+
+      <!-- ===== REFERÊNCIA 1 ===== -->
+      <div class="ref">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">@referencia1</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide-ref-1"
+                        placeholder="Inserir screenshot do perfil da Referência 1"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>—</b><span>Seguidores</span></div>
+            <div><b>—</b><span>Posts</span></div>
+            <div><b>—</b><span>Engajamento</span></div>
+          </div>
+        </div>
+        <div class="info">
+          <div>
+            <div class="nm">Nome da Referência 1</div>
+            <div class="niche">Especialidade · Cidade</div>
+          </div>
+          <div class="section">
+            <div class="lbl">Pontos de referência do perfil</div>
+            <ul>
+              <li>Identidade visual <b>forte e consistente</b></li>
+              <li>Antes/depois com rosto completo do paciente</li>
+              <li>Conteúdo de autoridade explicando procedimentos</li>
+            </ul>
+          </div>
+          <div class="takeaway">
+            <b>→ Pra trazer:</b> padronização visual dos posts e produção de antes/depois com rosto completo.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REFERÊNCIA 2 ===== -->
+      <div class="ref">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">@referencia2</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide-ref-2"
+                        placeholder="Inserir screenshot do perfil da Referência 2"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>—</b><span>Seguidores</span></div>
+            <div><b>—</b><span>Posts</span></div>
+            <div><b>—</b><span>Engajamento</span></div>
+          </div>
+        </div>
+        <div class="info">
+          <div>
+            <div class="nm">Nome da Referência 2</div>
+            <div class="niche">Especialidade · Cidade</div>
+          </div>
+          <div class="section">
+            <div class="lbl">Pontos de referência do perfil</div>
+            <ul>
+              <li>Uso de <b>Reels</b> com depoimentos de pacientes</li>
+              <li>Bio com CTA claro pro WhatsApp</li>
+              <li>Destaques organizados por procedimento</li>
+            </ul>
+          </div>
+          <div class="takeaway">
+            <b>→ Pra trazer:</b> rotina de Reels com depoimentos e reorganização dos destaques estratégicos.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">REFERÊNCIAS</div>
+    </div>
+  </section></template>
+<template id="t-s13"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 5;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Stage · image left, content right */
+  .stage{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 222px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 720px 1fr;
+    gap: 56px;
+    align-items: stretch;
+  }
+
+  /* Image slot · LEFT */
+  .image-card{
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    border: 1.5px solid var(--b2d-line-strong);
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .image-card image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+  }
+  .image-card .quote-mark{
+    position: absolute;
+    top: 22px; left: 26px;
+    font-family: Georgia, serif;
+    font-size: 96px; font-weight: 700;
+    color: var(--b2d-cyan);
+    opacity: 0.85;
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 0 24px rgba(0,225,195,0.45);
+    z-index: 2;
+  }
+
+  /* Content · RIGHT */
+  .content{
+    display: flex; flex-direction: column;
+    gap: 22px;
+    align-self: center;
+  }
+
+  .eyebrow{
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; font-weight: 800;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+  }
+  .eyebrow::before{
+    content: '';
+    display: inline-block;
+    width: 22px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0,225,195,0.7);
+  }
+
+  .big-quote{
+    font-size: 40px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .big-quote b{
+    background: linear-gradient(135deg, #00E1C3 0%, #4A6CF7 60%, #A713B9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card{
+    background: rgba(10,14,46,0.65);
+    border: 1.5px solid var(--b2d-line-strong);
+    border-radius: 16px;
+    padding: 22px 26px;
+  }
+  .card .lbl{
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 10px;
+  }
+  .card .txt{
+    font-size: 17px; color: var(--fg-1);
+    line-height: 1.5;
+  }
+  .card .txt b{ color: #fff; font-weight: 700; }
+
+  /* Goal pills */
+  .goals{
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .goal{
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .goal .icon{
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(0,225,195,0.10);
+    border: 1px solid rgba(0,225,195,0.45);
+    color: var(--b2d-cyan);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 8px;
+  }
+  .goal .icon svg{ width: 20px; height: 20px; }
+  .goal .k{
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 4px;
+  }
+  .goal .v{
+    font-size: 15px; font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 5;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="Sonho do Cliente">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>O sonho do cliente</h1>
+      <div class="underline"></div>
+      <div class="sub">O que ele quer construir com a clínica — visão de longo prazo que orienta toda a estratégia</div>
+    </div>
+
+    <div class="stage">
+
+      <!-- IMAGE LEFT -->
+      <div class="image-card">
+        <span class="quote-mark">“</span>
+        <image-slot id="sonho-img"
+                    placeholder="Arraste aqui a imagem do sonho do cliente"
+                    shape="rect"></image-slot>
+      </div>
+
+      <!-- CONTENT RIGHT -->
+      <div class="content">
+
+        <div class="eyebrow">VISÃO DE LONGO PRAZO</div>
+        <div class="big-quote">"Quero ter a <b>clínica de referência</b> em reabilitação oral da minha região."</div>
+
+        <div class="card">
+          <div class="lbl">O QUE ELE BUSCA</div>
+          <div class="txt">Construir uma <b>operação previsível</b>, com agenda cheia de pacientes ideais, fluxo de caixa estável e tempo para focar na qualidade do atendimento — sem depender de indicações esporádicas.</div>
+        </div>
+
+        <div class="goals">
+          <div class="goal">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="20" x2="12" y2="10"/>
+                <line x1="18" y1="20" x2="18" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="16"/>
+              </svg>
+            </div>
+            <div class="k">FATURAMENTO</div>
+            <div class="v">R$ 100k/mês em 6 meses</div>
+          </div>
+
+          <div class="goal">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="k">PACIENTES</div>
+            <div class="v">Agenda cheia de público ideal</div>
+          </div>
+
+          <div class="goal">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="k">POSICIONAMENTO</div>
+            <div class="v">Referência regional em reabilitação</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 21 · Maio · 2026</span>
+      </div>
+      <div class="page">SONHO DO CLIENTE</div>
+    </div>
+  </section></template>
+<template id="t-s14"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 5;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Stage · 2 columns: donut left, cards stacked right */
+  .stage{
+    position: absolute;
+    left: 80px; right: 80px;
+    top: 222px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 640px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .donut-wrap{
+    width: 620px;
+    height: 620px;
+    margin: 0 auto;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .donut-wrap svg{
+    width: 100%; height: 100%;
+    transform: rotate(-90deg);
+  }
+  .donut-wrap .donut-bg{
+    fill: none;
+    stroke: rgba(255,255,255,0.06);
+    stroke-width: 70;
+  }
+  .donut-wrap .seg{
+    fill: none;
+    stroke-width: 70;
+    stroke-linecap: butt;
+  }
+  .donut-wrap .seg.s-descoberta{ stroke: #4A6CF7; filter: drop-shadow(0 0 16px rgba(74,108,247,0.45)); }
+  .donut-wrap .seg.s-relacionamento{ stroke: #FFB45C; filter: drop-shadow(0 0 16px rgba(255,180,92,0.45)); }
+  .donut-wrap .seg.s-oferta{ stroke: #00E1C3; filter: drop-shadow(0 0 22px rgba(0,225,195,0.55)); }
+
+  .donut-center{
+    position: absolute;
+    inset: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 75%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 50px rgba(0,225,195,0.08);
+  }
+  .donut-center .eyebrow{
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 8px;
+  }
+  .donut-center .total{
+    font-size: 64px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .donut-center .period{
+    font-size: 15px; font-weight: 600;
+    color: var(--fg-2);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+  .donut-center .daily{
+    margin-top: 16px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: rgba(0,225,195,0.14);
+    border: 1px solid rgba(0,225,195,0.50);
+    font-size: 15px; font-weight: 800;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.05em;
+  }
+  .donut-center .daily b{ font-size: 19px; }
+
+  /* Cards stacked right */
+  .cards{
+    display: flex; flex-direction: column;
+    gap: 20px;
+  }
+  .card{
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line-strong);
+    border-left: 6px solid var(--c);
+    border-radius: 14px;
+    padding: 26px 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 28px;
+    align-items: center;
+  }
+  .card.d-oferta{ --c: #00E1C3; }
+  .card.d-relacionamento{ --c: #FFB45C; }
+  .card.d-descoberta{ --c: #4A6CF7; }
+
+  .card .body .top{
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .card .body .phase{
+    font-size: 15px; font-weight: 800;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--c);
+  }
+  .card .body .pct{
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--c-soft, rgba(255,255,255,0.05));
+    border: 1px solid var(--c);
+    font-size: 15px; font-weight: 800;
+    color: var(--c);
+    letter-spacing: 0.04em;
+  }
+  .card.d-oferta{ --c-soft: rgba(0,225,195,0.12); }
+  .card.d-relacionamento{ --c-soft: rgba(255,180,92,0.12); }
+  .card.d-descoberta{ --c-soft: rgba(74,108,247,0.12); }
+
+  .card .body .ttl{
+    font-size: 26px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .card .body .note{
+    font-size: 16px;
+    color: var(--fg-2);
+    line-height: 1.45;
+  }
+  .card .body .note b{ color: #fff; font-weight: 700; }
+
+  .card .money{
+    text-align: right;
+    min-width: 150px;
+  }
+  .card .money .day{
+    font-size: 34px; font-weight: 800;
+    color: var(--c);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .card .money .day small{
+    font-size: 15px; font-weight: 600;
+    color: var(--fg-2);
+    margin-left: 4px;
+  }
+  .card .money .month{
+    font-size: 15px; font-weight: 600;
+    color: var(--fg-3);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+  .card .money .month b{ color: #fff; font-weight: 800; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 5;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="Estratégia · Donut + Cards">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Estratégia · Distribuição da verba</h1>
+      <div class="underline"></div>
+      <div class="sub">Como os R$ 50/dia são distribuídos entre as 3 etapas — concentração no que converte</div>
+    </div>
+
+    <div class="stage">
+
+      <!-- Donut LEFT -->
+      <div class="donut-wrap">
+        <svg viewBox="0 0 600 600">
+          <circle class="donut-bg" cx="300" cy="300" r="208"/>
+          <!-- OFERTA · 60% · top -->
+          <circle class="seg s-oferta" cx="300" cy="300" r="208"
+                  stroke-dasharray="776 1307"
+                  stroke-dashoffset="0"/>
+          <!-- RELACIONAMENTO · 20% -->
+          <circle class="seg s-relacionamento" cx="300" cy="300" r="208"
+                  stroke-dasharray="253 1307"
+                  stroke-dashoffset="-786"/>
+          <!-- DESCOBERTA · 20% -->
+          <circle class="seg s-descoberta" cx="300" cy="300" r="208"
+                  stroke-dasharray="253 1307"
+                  stroke-dashoffset="-1049"/>
+        </svg>
+
+        <div class="donut-center">
+          <div class="eyebrow">VERBA MENSAL</div>
+          <div class="total">R$ 1.500</div>
+          <div class="period">por mês de mídia</div>
+          <div class="daily">R$ <b>50</b> / dia</div>
+        </div>
+      </div>
+
+      <!-- Cards RIGHT -->
+      <div class="cards">
+
+        <div class="card d-oferta">
+          <div class="body">
+            <div class="top">
+              <div class="phase">OFERTA</div>
+              <div class="pct">60%</div>
+            </div>
+            <div class="ttl">Gerar as primeiras vendas</div>
+            <div class="note">Onde está o <b>retorno</b> — público quente convertendo via WhatsApp</div>
+          </div>
+          <div class="money">
+            <div class="day">R$ 30<small>/dia</small></div>
+            <div class="month"><b>R$ 900</b>/mês</div>
+          </div>
+        </div>
+
+        <div class="card d-relacionamento">
+          <div class="body">
+            <div class="top">
+              <div class="phase">RELACIONAMENTO</div>
+              <div class="pct">20%</div>
+            </div>
+            <div class="ttl">Aumentar nível de consciência</div>
+            <div class="note">Remarketing com <b>antes/depois e prova social</b></div>
+          </div>
+          <div class="money">
+            <div class="day">R$ 10<small>/dia</small></div>
+            <div class="month"><b>R$ 300</b>/mês</div>
+          </div>
+        </div>
+
+        <div class="card d-descoberta">
+          <div class="body">
+            <div class="top">
+              <div class="phase">DESCOBERTA</div>
+              <div class="pct">20%</div>
+            </div>
+            <div class="ttl">Aumento de audiência</div>
+            <div class="note">Alcançar mulheres da região com <b>conteúdo de autoridade</b></div>
+          </div>
+          <div class="money">
+            <div class="day">R$ 10<small>/dia</small></div>
+            <div class="month"><b>R$ 300</b>/mês</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 21 · Maio · 2026</span>
+      </div>
+      <div class="page">ESTRATÉGIA · VERBA</div>
+    </div>
+  </section></template>
+<template id="t-s15"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Timeline ribbon above the columns */
+  .timeline{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 220px;
+    height: 88px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    z-index: 3;
+  }
+  .timeline .rail{
+    position: absolute;
+    left: calc(100%/6); right: calc(100%/6);
+    top: 50%; height: 2px;
+    background: linear-gradient(90deg, #FF7090 0%, #FF7090 33%, #FFB45C 50%, #00E1C3 67%, #00E1C3 100%);
+    opacity: 0.5;
+  }
+  .timeline .station{
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    z-index: 2;
+  }
+  .timeline .node{
+    position: relative;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--b2d-deep-navy);
+    border: 3px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+    color: var(--accent);
+    box-shadow: 0 0 24px var(--accent);
+  }
+  .timeline .node::after{
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    opacity: 0.35;
+  }
+  .timeline .arrow{
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px;
+    z-index: 4;
+  }
+  .timeline .arrow.a1{ left: calc(100%/3 - 11px); color: #FFB45C; }
+  .timeline .arrow.a2{ left: calc(200%/3 - 11px); color: #00E1C3; }
+  .timeline .arrow svg{ width: 100%; height: 100%; }
+
+  /* Grid */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 332px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+  }
+
+  /* Column */
+  .col{
+    position: relative;
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line);
+    border-radius: 16px;
+    overflow: visible;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .col::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--accent);
+  }
+
+  .col.urgent{ --accent: #FF7090; --accent-soft: rgba(255,112,144,0.12); --accent-line: rgba(255,112,144,0.30); }
+  .col.important{ --accent: #FFB45C; --accent-soft: rgba(255,180,92,0.12); --accent-line: rgba(255,180,92,0.30); }
+  .col.growth{ --accent: #00E1C3; --accent-soft: rgba(0,225,195,0.12); --accent-line: rgba(0,225,195,0.30); }
+
+  .col .head{
+    padding: 18px 28px 16px 34px;
+    border-bottom: 1px solid var(--b2d-line);
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+  }
+  .col .head .pill{
+    font-size: 24px; font-weight: 800;
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .col .head .when{
+    font-size: 16px; font-weight: 500;
+    color: var(--fg-2);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+  }
+  /* hide the inline dot, the timeline node handles it */
+  .col .head .dot{ display: none; }
+
+  /* Items list */
+  .col .list{
+    flex: 1;
+    padding: 14px 22px 22px 28px;
+    display: flex; flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .col .item{
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 12px;
+    align-items: start;
+    padding: 6px 0;
+  }
+  .col .item .n{
+    font-size: 24px; font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1.6px var(--accent);
+    line-height: 1.05;
+    text-align: right;
+  }
+  .col .item .t{
+    font-size: 17px; font-weight: 500;
+    color: #E8EAF5;
+    line-height: 1.4;
+  }
+  .col .item .t b{ color: #fff; font-weight: 800; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="10 Recomendações Estratégicas">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Recomendações Estratégicas</h1>
+      <div class="underline"></div>
+      <div class="sub">Priorização das ações por urgência e impacto — o que destravar primeiro, o que vem depois e o que sustenta o crescimento</div>
+    </div>
+
+    <div class="timeline">
+      <div class="rail"></div>
+      <div class="arrow a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="arrow a2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="station" style="--accent:#FF7090">
+        <div class="node">01</div>
+      </div>
+      <div class="station" style="--accent:#FFB45C">
+        <div class="node">02</div>
+      </div>
+      <div class="station" style="--accent:#00E1C3">
+        <div class="node">03</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- ===== URGENTE ===== -->
+      <div class="col urgent">
+        <div class="head">
+          <div class="pill"><span class="dot"></span>URGENTE</div>
+          <div class="when">O quanto antes</div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="n">01</div><div class="t"><b>Criar Página Comercial no Facebook</b> — sem ela não roda Meta Ads</div></div>
+          <div class="item"><div class="n">02</div><div class="t">Trocar link da bio para WhatsApp direto (remover Linktree)</div></div>
+          <div class="item"><div class="n">03</div><div class="t">Reescrever bio com CTA claro de conversão</div></div>
+          <div class="item"><div class="n">04</div><div class="t">Criar destaques estratégicos: Resultados, Depoimentos, Sobre, Agende</div></div>
+          <div class="item"><div class="n">05</div><div class="t">Gravar 3 depoimentos em vídeo de pacientes</div></div>
+          <div class="item"><div class="n">06</div><div class="t">Implementar confirmação de consulta — reduzir no-show de 60%</div></div>
+        </div>
+      </div>
+
+      <!-- ===== IMPORTANTE ===== -->
+      <div class="col important">
+        <div class="head">
+          <div class="pill"><span class="dot"></span>IMPORTANTE</div>
+          <div class="when">Próximas semanas</div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="n">01</div><div class="t">Produzir antes/depois com rosto completo (não só afastador)</div></div>
+          <div class="item"><div class="n">02</div><div class="t">Criar capas personalizadas para os Reels</div></div>
+          <div class="item"><div class="n">03</div><div class="t">Implementar recontato com leads frios — follow-up 24/48/72h</div></div>
+          <div class="item"><div class="n">04</div><div class="t">Treinar secretária em script de atendimento para leads de anúncio</div></div>
+          <div class="item"><div class="n">05</div><div class="t">Implementar rotina semanal de stories — bastidores + casos</div></div>
+        </div>
+      </div>
+
+      <!-- ===== CRESCIMENTO ===== -->
+      <div class="col growth">
+        <div class="head">
+          <div class="pill"><span class="dot"></span>CRESCIMENTO</div>
+          <div class="when">Evolução contínua</div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="n">01</div><div class="t">Aprender e aplicar social selling</div></div>
+          <div class="item"><div class="n">02</div><div class="t">Criar site com página de procedimentos + WhatsApp</div></div>
+          <div class="item"><div class="n">03</div><div class="t">Solicitar avaliações no Google após cada procedimento</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">10 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s16"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Legend (top right) */
+  .legend{
+    position: absolute;
+    right: 96px; top: 82px;
+    display: flex; align-items: center; gap: 16px;
+    z-index: 3;
+  }
+  .legend .item{
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 600;
+    color: var(--fg-1);
+    letter-spacing: 0.04em;
+  }
+  .legend .sw{
+    width: 14px; height: 14px;
+    border-radius: 4px;
+  }
+  .legend .sw.b2d{ background: var(--b2d-cyan); }
+  .legend .sw.cli{ background: #FFB45C; }
+  .legend .sw.amb{ background: linear-gradient(135deg, #00E1C3 50%, #FFB45C 50%); }
+
+  /* Gantt */
+  .gantt{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 220px; bottom: 96px;
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+    display: flex; flex-direction: column;
+  }
+  .row{
+    display: grid;
+    grid-template-columns: 480px repeat(4, 1fr);
+    align-items: center;
+    min-height: 50px;
+    border-bottom: 1px solid var(--b2d-line);
+  }
+  .row:last-child{ border-bottom: none; }
+  .col-h{
+    padding: 14px 20px;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .col-h:last-child{ border-right: none; }
+
+  /* Header row */
+  .row.head{
+    background: linear-gradient(180deg, rgba(0,225,195,0.10), rgba(0,225,195,0.02));
+    border-bottom: 1px solid rgba(0,225,195,0.30);
+    min-height: 60px;
+  }
+  .row.head .col-h{
+    color: #fff; font-weight: 700;
+    font-size: 18px; letter-spacing: 0.02em;
+    text-align: center;
+  }
+  .row.head .col-h.task{
+    color: var(--b2d-cool-grey);
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .row.head .col-h.wk{
+    color: var(--b2d-cyan);
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 14px 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Body row */
+  .row.body:nth-child(odd){
+    background: rgba(255,255,255,0.018);
+  }
+
+  /* Task cell */
+  .task-cell{
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 22px;
+    font-size: 17px; font-weight: 500;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .who{
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800;
+    color: var(--b2d-black-hole);
+    letter-spacing: 0.02em;
+  }
+  .who.b2d{ background: var(--b2d-cyan); }
+  .who.cli{ background: #FFB45C; }
+  .who.amb{ background: linear-gradient(135deg, #00E1C3 50%, #FFB45C 50%); }
+
+  /* Week cells (visual bar) */
+  .wk{
+    position: relative;
+    height: 100%;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .row.body .wk:last-child{ border-right: none; }
+  .bar{
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    left: 6px; right: 6px;
+    height: 22px;
+    border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bar.b2d{
+    background: rgba(0,225,195,0.18);
+    box-shadow: inset 0 0 0 1px rgba(0,225,195,0.50);
+  }
+  .bar.cli{
+    background: rgba(255,180,92,0.18);
+    box-shadow: inset 0 0 0 1px rgba(255,180,92,0.50);
+  }
+  .bar.amb{
+    background: linear-gradient(90deg, rgba(0,225,195,0.18) 50%, rgba(255,180,92,0.18) 50%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+  }
+  /* Span helpers */
+  .span2{ right: calc(-100% - 6px); }
+  .span3{ right: calc(-200% - 6px); }
+  .span4{ right: calc(-300% - 6px); }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="11 Plano de Ação · 4 Semanas">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Plano de Ação · Próximas 4 semanas</h1>
+      <div class="underline"></div>
+      <div class="sub">Quem faz o quê e em qual semana — execução compartilhada entre B2donto e Cliente</div>
+    </div>
+
+    <div class="legend">
+      <div class="item"><span class="sw b2d"></span>B2donto</div>
+      <div class="item"><span class="sw cli"></span>Cliente</div>
+      <div class="item"><span class="sw amb"></span>Ambos</div>
+    </div>
+
+    <div class="gantt">
+      <div class="row head">
+        <div class="col-h task">Tarefa</div>
+        <div class="col-h wk">Semana 1</div>
+        <div class="col-h wk">Semana 2</div>
+        <div class="col-h wk">Semana 3</div>
+        <div class="col-h wk">Semana 4+</div>
+      </div>
+
+      <div class="row body">
+        <div class="task-cell"><span class="who cli">C</span>Criar Página Comercial no Facebook</div>
+        <div class="wk"><div class="bar cli"></div></div>
+        <div class="wk"></div><div class="wk"></div><div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who cli">C</span>Trocar link da bio (WhatsApp direto)</div>
+        <div class="wk"><div class="bar cli"></div></div>
+        <div class="wk"></div><div class="wk"></div><div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who amb">A</span>Reescrever bio com CTA de conversão</div>
+        <div class="wk"><div class="bar amb"></div></div>
+        <div class="wk"></div><div class="wk"></div><div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who b2d">B</span>Setup conta de anúncios + pixel + públicos</div>
+        <div class="wk"><div class="bar b2d span2"></div></div>
+        <div class="wk"></div><div class="wk"></div><div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who cli">C</span>Gravar depoimentos em vídeo de pacientes</div>
+        <div class="wk"></div>
+        <div class="wk"><div class="bar cli span2"></div></div>
+        <div class="wk"></div><div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who amb">A</span>Criar destaques estratégicos no Instagram</div>
+        <div class="wk"></div>
+        <div class="wk"><div class="bar amb"></div></div>
+        <div class="wk"></div><div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who cli">C</span>Processo de confirmação de consulta</div>
+        <div class="wk"></div>
+        <div class="wk"><div class="bar cli"></div></div>
+        <div class="wk"></div><div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who cli">C</span>Antes/depois com rosto completo</div>
+        <div class="wk"></div><div class="wk"></div>
+        <div class="wk"><div class="bar cli span2"></div></div>
+        <div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who b2d">B</span>Script de atendimento para leads de anúncio</div>
+        <div class="wk"></div><div class="wk"></div>
+        <div class="wk"><div class="bar b2d"></div></div>
+        <div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who b2d">B</span>Lançamento das campanhas de anúncio</div>
+        <div class="wk"></div><div class="wk"></div><div class="wk"></div>
+        <div class="wk"><div class="bar b2d"></div></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who b2d">B</span>Capas personalizadas para os Reels</div>
+        <div class="wk"></div><div class="wk"></div>
+        <div class="wk"><div class="bar b2d span2"></div></div>
+        <div class="wk"></div>
+      </div>
+      <div class="row body">
+        <div class="task-cell"><span class="who amb">A</span>Rotina semanal de stories + social selling</div>
+        <div class="wk"></div><div class="wk"></div><div class="wk"></div>
+        <div class="wk"><div class="bar amb"></div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">11 / 12</div>
+    </div>
+  </section></template>
+<template id="t-s17"><style>:host { display: block; width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box; color: #fff; font-family: 'Sora', sans-serif; }
+
+  
+
+  :host > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Ghost dent symbol */
+  .ghost{
+    position: absolute;
+    right: -260px; top: 50%;
+    transform: translateY(-50%);
+    width: 720px; height: auto;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 0 90px rgba(0,225,195,0.35));
+  }
+
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 56px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 96px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 20px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1200px;
+  }
+
+  /* Grid: 2 columns side-by-side */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 230px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .col{
+    position: relative;
+    background: rgba(10,14,46,0.65);
+    border: 1px solid var(--b2d-line);
+    border-radius: 18px;
+    padding: 32px 36px 30px;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+  .col::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--accent);
+  }
+  .col.b2d{ --accent: #00E1C3; --accent-soft: rgba(0,225,195,0.10); }
+  .col.cli{ --accent: #FFB45C; --accent-soft: rgba(255,180,92,0.10); }
+
+  .col .h{
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 22px;
+  }
+  .col .h .badge{
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .col .h .badge svg{ width: 28px; height: 28px; }
+  .col .h .title{
+    font-size: 28px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.005em;
+  }
+  .col .h .title small{
+    display: block;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .col ul{
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .col li{
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 14px;
+    align-items: start;
+    font-size: 21px;
+    color: var(--fg-1);
+    line-height: 1.4;
+  }
+  .col li::before{
+    content: '→';
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .col li b{ color: #fff; font-weight: 800; }
+  .col li .tag-urg{
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: rgba(255,112,144,0.16);
+    color: #FF7090;
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  /* Expectativa bar */
+  .expect{
+    position: absolute;
+    left: 96px; right: 96px;
+    bottom: 96px;
+    background: linear-gradient(180deg, rgba(0,225,195,0.10), rgba(0,225,195,0.02));
+    border: 1px solid rgba(0,225,195,0.32);
+    border-radius: 16px;
+    padding: 22px 30px;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 22px;
+    align-items: center;
+    z-index: 2;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .expect .ico{
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: rgba(0,225,195,0.18);
+    border: 1.5px solid var(--b2d-cyan);
+    color: var(--b2d-cyan);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .expect .ico svg{ width: 30px; height: 30px; }
+  .expect .body .lbl{
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 6px;
+  }
+  .expect .body .txt{
+    font-size: 20px; color: #fff; line-height: 1.45;
+  }
+  .expect .body .txt b{ color: var(--b2d-cyan); font-weight: 700; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style><section class="slide" data-screen-label="12 Próximos Passos">
+    <div class="topbar"></div>
+    <img class="ghost" src="../../assets/logos/b2donto-symbol-ghost.png" alt="">
+
+    <div class="header">
+      <h1>Próximos passos</h1>
+      <div class="underline"></div>
+      <div class="sub">Divisão clara das responsabilidades para destravar a operação e começar a rodar campanhas</div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== B2donto ===== -->
+      <div class="col b2d">
+        <div class="h">
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="title"><small>B2donto vai cuidar</small>O que entregamos</div>
+        </div>
+        <ul>
+          <li><span>Auxiliar na criação da Página Comercial do Facebook</span></li>
+          <li><span>Setup completo da conta de anúncios</span></li>
+          <li><span>Configuração de <b>pixel</b> e <b>públicos</b></span></li>
+          <li><span>Criação das primeiras campanhas</span></li>
+          <li><span>Acompanhamento semanal de resultados</span></li>
+        </ul>
+      </div>
+
+      <!-- ===== Cliente ===== -->
+      <div class="col cli">
+        <div class="h">
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="title"><small>Cliente precisa fazer</small>O que precisamos de você</div>
+        </div>
+        <ul>
+          <li><span><b>Criar Página Comercial no Facebook</b><span class="tag-urg">Urgente</span></span></li>
+          <li><span>Trocar link da bio para WhatsApp direto</span></li>
+          <li><span>Gravar <b>3+ depoimentos</b> em vídeo</span></li>
+          <li><span>Produzir antes/depois com <b>rosto completo</b></span></li>
+          <li><span>Implementar confirmação de consultas</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="expect">
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="lbl">Expectativa</div>
+        <div class="txt">Início das campanhas na <b>Semana 2</b>, com primeiros resultados visíveis a partir da <b>Semana 4</b>. Meta: estrutura completa em <b>30 dias</b>.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">12 / 12</div>
+    </div>
+  </section></template>
+
+<div class="cell" id="s01" data-tmpl="t-s01"></div>
+<div class="cell" id="s02" data-tmpl="t-s02"></div>
+<div class="cell" id="s03" data-tmpl="t-s03"></div>
+<div class="cell" id="s04" data-tmpl="t-s04"></div>
+<div class="cell" id="s05" data-tmpl="t-s05"></div>
+<div class="cell" id="s06" data-tmpl="t-s06"></div>
+<div class="cell" id="s07" data-tmpl="t-s07"></div>
+<div class="cell" id="s08" data-tmpl="t-s08"></div>
+<div class="cell" id="s09" data-tmpl="t-s09"></div>
+<div class="cell" id="s10" data-tmpl="t-s10"></div>
+<div class="cell" id="s11" data-tmpl="t-s11"></div>
+<div class="cell" id="s12" data-tmpl="t-s12"></div>
+<div class="cell" id="s13" data-tmpl="t-s13"></div>
+<div class="cell" id="s14" data-tmpl="t-s14"></div>
+<div class="cell" id="s15" data-tmpl="t-s15"></div>
+<div class="cell" id="s16" data-tmpl="t-s16"></div>
+<div class="cell" id="s17" data-tmpl="t-s17"></div>
+
+<script>
+  document.querySelectorAll('.cell').forEach(cell => {
+    const tmpl = document.getElementById(cell.dataset.tmpl);
+    if (!tmpl) return;
+    const shadow = cell.attachShadow({mode:'open'});
+    shadow.appendChild(tmpl.content.cloneNode(true));
+  });
+</script>
+</body>
+</html>

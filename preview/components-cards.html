@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:220px}
+  .stage{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; height:100%}
+  .card{
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--b2d-line);
+    background: var(--grad-card);
+    display:flex; align-items:flex-start; gap:14px;
+  }
+  .card.active{
+    border-color: rgba(0,225,195,0.35);
+    background: linear-gradient(180deg, rgba(0,225,195,0.05), transparent);
+    box-shadow: inset 0 0 20px rgba(0,225,195,0.06);
+  }
+  .num{
+    font-size: 38px; font-weight:600; line-height:1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--b2d-cyan);
+  }
+  .body .t{font-size:14px; font-weight:700; color:#fff; line-height:1.2}
+  .body .s{font-size:11px; color:var(--fg-2); margin-top:6px; line-height:1.4}
+  .lbl{font-size:10px; color:var(--fg-3); letter-spacing:0.14em; text-transform:uppercase; grid-column:1/-1; margin-bottom:-6px}
+</style></head><body>
+<div class="stage">
+  <div class="lbl">Cards · default & active state (com glow ciano interno)</div>
+  <div class="card">
+    <div class="num">4</div>
+    <div class="body">
+      <div class="t">Efeito bola de neve<br>de indicações</div>
+      <div class="s">Inativo · número apenas</div>
+    </div>
+  </div>
+  <div class="card active">
+    <div class="num">5</div>
+    <div class="body">
+      <div class="t">Protocolo Agendamento<br>Autoprogressivo</div>
+      <div class="s">Ativo · borda ciano + inner glow</div>
+    </div>
+  </div>
+</div>
+</body></html>

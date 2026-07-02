@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 03 · Diagnóstico Geral · Visão 360° · v3</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-black-hole);
+  }
+
+  /* Top cyan accent strip */
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .title{
+    position: absolute;
+    left: 82px; top: 56px;
+    font-size: 46px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0;
+    z-index: 2;
+  }
+  .underline{
+    position: absolute;
+    left: 82px; top: 132px;
+    width: 96px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    z-index: 2;
+  }
+  .sub{
+    position: absolute;
+    left: 82px; top: 148px;
+    font-size: 18px; color: var(--fg-2);
+    z-index: 2;
+  }
+
+  /* Saúde-do-canal header (right) */
+  .health-h{
+    position: absolute;
+    right: 47px; top: 186px;
+    z-index: 2;
+    width: 300px;
+    text-align: left;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .health-h::before{
+    content: '';
+    display: inline-block;
+    width: 22px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0,225,195,0.7);
+  }
+  .health-h .lbl{
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--b2d-cyan);
+    text-transform: uppercase;
+  }
+
+  /* Card list */
+  .stack{
+    position: absolute;
+    left: 82px; right: 47px;
+    top: 220px;
+    display: flex; flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Card */
+  .card{
+    position: relative;
+    background: var(--b2d-deep-navy);
+    border: 1.5px solid rgba(0,225,195,0.55);
+    border-radius: 14px;
+    padding: 20px 26px 20px 36px;
+    display: grid;
+    grid-template-columns: 60px 240px 150px 1fr 280px;
+    column-gap: 22px;
+    align-items: center;
+    min-height: 104px;
+    overflow: hidden;
+  }
+  /* Status accent stripe on the left */
+  .card::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--accent, var(--b2d-cyan));
+  }
+  .card.s-atencao{ --accent: #FFB45C; }
+  .card.s-critico{ --accent: #FF5C8A; }
+  .card.s-bom{ --accent: #00E1C3; }
+  .card.s-pendente{
+    --accent: #6B7299;
+    opacity: 0.78;
+    border-style: dashed;
+    border-color: rgba(107,114,153,0.55);
+  }
+  .card.s-pendente::before{
+    background: repeating-linear-gradient(180deg, #6B7299 0 6px, transparent 6px 12px);
+  }
+
+  /* Icon circle */
+  .ic{
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 1.8px solid var(--b2d-cyan);
+    background: var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--b2d-cyan);
+  }
+  .ic svg{ width: 30px; height: 30px; }
+
+  /* Channel name */
+  .name{
+    font-size: 25px; font-weight: 700;
+    color: #E8EAF5;
+    letter-spacing: 0.01em;
+  }
+
+  /* Status pill */
+  .pill{
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 40px; padding: 0 22px;
+    border-radius: 999px;
+    border: 1.8px solid currentColor;
+    background: var(--b2d-deep-navy);
+    font-size: 15px; font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill.atencao{ color: #FFB45C; }
+  .pill.critico{ color: #FF5C8A; }
+  .pill.bom{ color: #00E1C3; }
+  .pill.pendente{ color: #6B7299; }
+
+  /* Description */
+  .desc{
+    font-size: 19px; color: var(--fg-2); line-height: 1.45;
+  }
+
+  /* Health bar */
+  .health{
+    width: 280px;
+    justify-self: end;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 16px;
+  }
+  .pct{
+    text-align: right;
+    font-size: 32px; font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    min-width: 76px;
+  }
+  .bar{
+    position: relative;
+    height: 10px;
+    background: var(--b2d-navy-lift);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar > div{
+    position: absolute; left: 0; top: 0; bottom: 0;
+    border-radius: 999px;
+  }
+  .bar.atencao > div{ background: #FFB45C; box-shadow: 0 0 12px rgba(255,180,92,0.35); }
+  .bar.critico > div{ background: #FF5C8A; box-shadow: 0 0 12px rgba(255,92,138,0.35); }
+  .bar.bom > div{ background: #00E1C3; box-shadow: 0 0 12px rgba(0,225,195,0.45); }
+  .bar.pendente > div{ background: #6B7299; }
+  .pct.atencao{ color: #FFB45C; }
+  .pct.critico{ color: #FF5C8A; }
+  .pct.bom{ color: #00E1C3; }
+  .pct.pendente{ color: #6B7299; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 82px; right: 47px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .left{ display: flex; align-items: center; gap: 0; }
+  .footer .wm .b2{ font-weight: 700; color: #fff; }
+  .footer .wm .donto{ font-weight: 400; color: #fff; }
+  .footer .sep{ color: var(--fg-2); padding: 0 8px; }
+  .footer .pipe{ color: var(--fg-3); padding: 0 12px; }
+  .footer .page{
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--b2d-dim-grey);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="03 Diagnóstico Geral · Visão 360°">
+    <div class="topbar"></div>
+
+    <h1 class="title">Diagnóstico Geral · Visão 360°</h1>
+    <div class="underline"></div>
+    <div class="sub">Visão consolidada da presença digital — saúde de cada canal analisado</div>
+    <div class="health-h"><span class="lbl">SAÚDE DO CANAL</span></div>
+
+    <div class="stack">
+
+      <!-- ====== INSTAGRAM · ATENÇÃO 55% ====== -->
+      <div class="card s-atencao">
+        <div class="ic">
+          <!-- Instagram -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="name">Instagram</div>
+        <div><span class="pill atencao">ATENÇÃO</span></div>
+        <div class="desc">Conteúdo bom, mas estrutura do perfil precisa de ajustes para conversão (bio, link, destaques).</div>
+        <div class="health"><div class="pct atencao">55%</div><div class="bar atencao"><div style="width:55%"></div></div></div>
+      </div>
+
+      <!-- ====== FACEBOOK · CRÍTICO 20% ====== -->
+      <div class="card s-critico">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </div>
+        <div class="name">Facebook</div>
+        <div><span class="pill critico">CRÍTICO</span></div>
+        <div class="desc">Não possui Página Comercial — apenas perfil pessoal. Precisa criar página para rodar Meta Ads.</div>
+        <div class="health"><div class="pct critico">20%</div><div class="bar critico"><div style="width:20%"></div></div></div>
+      </div>
+
+      <!-- ====== GOOGLE MEU NEGÓCIO · BOM 80% ====== -->
+      <div class="card s-bom">
+        <div class="ic">
+          <!-- Google G in cyan -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.2c0 5-3.4 8.8-8.8 8.8a9 9 0 1 1 0-18 8.6 8.6 0 0 1 6 2.3l-2.4 2.4a5.3 5.3 0 1 0-3.6 9.2 4.7 4.7 0 0 0 4.8-3.7H12V9.6h8.8c.1.5.2 1 .2 1.6Z"/>
+          </svg>
+        </div>
+        <div class="name">Google Meu Negócio</div>
+        <div><span class="pill bom">BOM</span></div>
+        <div class="desc">Nota 5.0, 81 avaliações, informações completas. Perfil bem estruturado.</div>
+        <div class="health"><div class="pct bom">80%</div><div class="bar bom"><div style="width:80%"></div></div></div>
+      </div>
+
+      <!-- ====== MATERIAIS · ATENÇÃO 55% ====== -->
+      <div class="card s-atencao">
+        <div class="ic">
+          <!-- Camera -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h3l2-3h8l2 3h3v11H3z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <div class="name">Materiais</div>
+        <div><span class="pill atencao">ATENÇÃO</span></div>
+        <div class="desc">Antes/depois só com afastador, falta rosto completo. Sem depoimentos em vídeo.</div>
+        <div class="health"><div class="pct atencao">55%</div><div class="bar atencao"><div style="width:55%"></div></div></div>
+      </div>
+
+      <!-- ====== SITE · PENDENTE — ====== -->
+      <div class="card s-pendente">
+        <div class="ic">
+          <!-- Globe -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+        </div>
+        <div class="name">Site</div>
+        <div><span class="pill pendente">PENDENTE</span></div>
+        <div class="desc">Não possui site próprio informado — apenas Linktree.</div>
+        <div class="health"><div class="pct pendente">—</div><div class="bar pendente"><div style="width:0%"></div></div></div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span>Aceleradora comercial</span>
+        <span class="pipe">|</span>
+        <span>Maio · 2026</span>
+      </div>
+      <div class="page">03 / 12</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

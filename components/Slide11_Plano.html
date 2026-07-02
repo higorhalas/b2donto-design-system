@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Slide 11 · Plano de Ação · Checklist · v2</title>
+<link href="../../assets/logos/b2donto-symbol-original.png" rel="icon" type="image/png"/>
+<link href="../../colors_and_type.css" rel="stylesheet"/>
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 72px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Checklist columns */
+  .cols{
+    position: absolute;
+    left: 64px; right: 64px;
+    top: 210px; bottom: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .col{
+    border: 1px solid var(--b2d-line-strong);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.02);
+    padding: 26px 26px 22px;
+    display: flex; flex-direction: column;
+  }
+  .col .pill{
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 19px; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .col .pill .dot{ width: 12px; height: 12px; border-radius: 50%; }
+  .col .when{
+    font-size: 13px; color: var(--fg-3);
+    letter-spacing: 0.06em; margin-bottom: 20px;
+  }
+  .col.u .pill{ color: #FF7090; }
+  .col.u .dot{ background: #FF7090; }
+  .col.i .pill{ color: #FFC15A; }
+  .col.i .dot{ background: #FFC15A; }
+  .col.c .pill{ color: var(--b2d-cyan); }
+  .col.c .dot{ background: var(--b2d-cyan); }
+
+  .check{
+    display: grid; grid-template-columns: 26px 1fr;
+    gap: 14px; align-items: start;
+    padding: 13px 0;
+    border-top: 1px solid var(--b2d-line);
+  }
+  .check:first-of-type{ border-top: none; }
+  .check .box{
+    width: 24px; height: 24px; border-radius: 7px;
+    border: 2px solid var(--fg-3);
+    margin-top: 1px;
+  }
+  .col.u .check .box{ border-color: rgba(255,112,144,0.55); }
+  .col.i .check .box{ border-color: rgba(255,193,90,0.55); }
+  .col.c .check .box{ border-color: rgba(0,225,195,0.55); }
+  .check .t{
+    font-size: 18px; font-weight: 500; color: #fff;
+    line-height: 1.34;
+  }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+<section class="slide" data-screen-label="11 Plano de Ação · Checklist">
+<div class="topbar"></div>
+<div class="header">
+<h1>Plano de Ação · Checklist</h1>
+<div class="underline"></div>
+<div class="sub">Lista de execução por prioridade — marque cada item conforme for concluído</div>
+</div>
+
+<div class="cols">
+  <!-- URGENTE -->
+  <div class="col u">
+    <div class="pill"><span class="dot"></span>Urgente</div>
+    <div class="when">O quanto antes</div>
+    <div class="check"><div class="box"></div><div class="t">Reescrever bio com CTA claro de conversão</div></div>
+    <div class="check"><div class="box"></div><div class="t">Criar destaques estratégicos: Resultados, Depoimentos, Sobre, Agende</div></div>
+    <div class="check"><div class="box"></div><div class="t">Gravar depoimentos em vídeo de pacientes</div></div>
+    <div class="check"><div class="box"></div><div class="t">Implementar processo de confirmação de consulta</div></div>
+  </div>
+
+  <!-- IMPORTANTE -->
+  <div class="col i">
+    <div class="pill"><span class="dot"></span>Importante</div>
+    <div class="when">Próximas semanas</div>
+    <div class="check"><div class="box"></div><div class="t">Produzir antes/depois com rosto completo (não só afastador)</div></div>
+    <div class="check"><div class="box"></div><div class="t">Criar capas personalizadas para os Reels</div></div>
+    <div class="check"><div class="box"></div><div class="t">Script de atendimento para leads de anúncio</div></div>
+    <div class="check"><div class="box"></div><div class="t">Recontato com leads frios — follow-up 24/48/72h</div></div>
+    <div class="check"><div class="box"></div><div class="t">Rotina semanal de stories — bastidores + casos</div></div>
+  </div>
+
+  <!-- CRESCIMENTO -->
+  <div class="col c">
+    <div class="pill"><span class="dot"></span>Crescimento</div>
+    <div class="when">Evolução contínua</div>
+    <div class="check"><div class="box"></div><div class="t">Aplicar social selling no dia a dia</div></div>
+    <div class="check"><div class="box"></div><div class="t">Criar site com página de procedimentos + WhatsApp</div></div>
+    <div class="check"><div class="box"></div><div class="t">Solicitar avaliações no Google após cada procedimento</div></div>
+  </div>
+</div>
+
+<div class="footer">
+<div class="left">
+<span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+<span class="sep">·</span>
+<span class="meta">Aceleradora comercial · 21 · Maio · 2026</span>
+</div>
+<div class="page">11 / 12</div>
+</div>
+</section>
+</deck-stage>
+</body>
+</html>

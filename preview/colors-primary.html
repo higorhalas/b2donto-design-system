@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:260px}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .sw{
+    border-radius: 14px; overflow:hidden;
+    border: 1px solid var(--b2d-line);
+    background: var(--grad-card);
+  }
+  .chip{height: 120px; display:flex; align-items:flex-end; padding:10px}
+  .meta{padding: 10px 12px}
+  .name{font-size:12px; font-weight:600; color:#fff; line-height:1}
+  .hex{font-family:var(--font-mono); font-size:11px; color:var(--fg-2); margin-top:4px; letter-spacing:0.04em}
+  .role{font-size:9px; color:var(--fg-3); margin-top:6px; letter-spacing:0.14em; text-transform:uppercase}
+</style></head><body>
+<div class="stage">
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:#00E1C3"></div><div class="meta"><div class="name">Cyan Pulse</div><div class="hex">#00E1C3</div><div class="role">Accent</div></div></div>
+    <div class="sw"><div class="chip" style="background:#A713B9"></div><div class="meta"><div class="name">Purple Drive</div><div class="hex">#A713B9</div><div class="role">Secondary</div></div></div>
+    <div class="sw"><div class="chip" style="background:#4A6CF7"></div><div class="meta"><div class="name">Blue Flow</div><div class="hex">#4A6CF7</div><div class="role">Gradient mid</div></div></div>
+    <div class="sw"><div class="chip" style="background:#D87BF1"></div><div class="meta"><div class="name">Purple Glow</div><div class="hex">#D87BF1</div><div class="role">Soft tint</div></div></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{padding:0; height:280px; display:flex; align-items:stretch}
+  .stage{display:flex; width:100%; background: var(--grad-brand); position:relative; overflow:hidden}
+  .stage::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(600px 300px at 20% 110%, rgba(0,0,0,0.25), transparent 60%);
+  }
+  .label{
+    position:relative; z-index:2; align-self:flex-end;
+    padding: 24px 28px; color: rgba(255,255,255,0.95);
+  }
+  .eyebrow{
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.20em; text-transform: uppercase;
+    opacity: 0.85; margin-bottom: 8px;
+  }
+  .formula{
+    font-family: var(--font-mono); font-size: 13px; line-height: 1.6;
+    background: rgba(0,0,0,0.25); backdrop-filter: blur(8px);
+    padding: 12px 14px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: inline-block;
+  }
+  .stops{position:absolute; left:0; right:0; bottom:0; display:flex; height:6px}
+  .stops > div{flex:1}
+</style></head><body>
+<div class="stage">
+  <div class="label">
+    <div class="eyebrow">Brand gradient · 135°</div>
+    <div class="formula">
+      linear-gradient(135deg,<br>
+      &nbsp;&nbsp;<b>#00E1C3</b> 0%,<br>
+      &nbsp;&nbsp;<b>#4A6CF7</b> 45%,<br>
+      &nbsp;&nbsp;<b>#A713B9</b> 100%)
+    </div>
+  </div>
+</div>
+</body></html>

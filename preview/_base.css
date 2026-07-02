@@ -1,0 +1,29 @@
+/* Shared base for all preview cards.
+   Each card is ~700px wide (the registered viewport).
+   Cards should be minimal — no titles, no framing, just the specimen.
+*/
+@import url('../colors_and_type.css');
+
+*{box-sizing:border-box; margin:0; padding:0}
+html, body{
+  font-family: var(--font-sans);
+  background: var(--b2d-black-hole);
+  color: var(--fg-1);
+  -webkit-font-smoothing: antialiased;
+  width: 700px;
+  overflow: hidden;
+}
+body{
+  padding: 24px;
+  position: relative;
+}
+body::before{
+  content:'';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: var(--bg-ambient);
+  opacity: 0.6;
+}
+.stage{ position: relative; z-index: 1; }
+.row{ display: flex; gap: 16px; align-items: center; }
+.col{ display: flex; flex-direction: column; gap: 12px; }
+.mono{ font-family: var(--font-mono); font-feature-settings:"tnum" 1; }

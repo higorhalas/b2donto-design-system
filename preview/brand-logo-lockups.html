@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:220px; padding:0}
+  .stage{display:grid; grid-template-columns:1fr 1fr 1fr; height:100%}
+  .tile{display:flex; align-items:center; justify-content:center; padding: 24px; position:relative}
+  .tile.dark{background: var(--b2d-black-hole)}
+  .tile.navy{background: linear-gradient(135deg, #0A0E2E, #0F1A4F)}
+  .tile.light{background: #F4F5FA}
+  .lockup{display:flex; align-items:center; gap:14px}
+  .lockup img{height: 56px; width:auto}
+  .mark{font-family: var(--font-sans); font-size: 38px; letter-spacing:-0.02em; line-height:1}
+  .mark .b2{font-weight:800}
+  .mark .donto{font-weight:300}
+  .tag{position:absolute; bottom:8px; left:8px; right:8px; text-align:center; font-size:9px; color:var(--fg-3); letter-spacing:0.16em; text-transform:uppercase}
+  .tile.light .tag{color: #6B7299}
+</style></head><body>
+<div class="stage">
+  <div class="tile dark">
+    <div class="lockup">
+      <img src="../assets/logos/b2donto-symbol-original.png" alt=""/>
+      <span class="mark" style="color:#fff"><span class="b2">B2</span><span class="donto">donto</span></span>
+    </div>
+    <div class="tag">Gradient · default · fundo escuro</div>
+  </div>
+  <div class="tile navy">
+    <div class="lockup">
+      <img src="../assets/logos/b2donto-symbol-white.svg" alt=""/>
+      <span class="mark" style="color:#fff"><span class="b2">B2</span><span class="donto">donto</span></span>
+    </div>
+    <div class="tag">Mono branco · navy</div>
+  </div>
+  <div class="tile light">
+    <div class="lockup">
+      <img src="../assets/logos/b2donto-symbol-navy.svg" alt=""/>
+      <span class="mark" style="color:#0A0E2E"><span class="b2">B2</span><span class="donto">donto</span></span>
+    </div>
+    <div class="tag">Mono navy · fundo claro</div>
+  </div>
+</div>
+</body></html>

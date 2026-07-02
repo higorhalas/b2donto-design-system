@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide Referências · Perfis que o cliente admira · v1</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<script src="image-slot.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Grid · 2 cards side by side */
+  .grid{
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 220px; bottom: 96px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* Reference card */
+  .ref{
+    position: relative;
+    background: rgba(10,14,46,0.65);
+    border: 1.5px solid rgba(0,225,195,0.45);
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+
+  /* IG mock side */
+  .ig{
+    background: #050922;
+    display: flex; flex-direction: column;
+    border-right: 1px solid var(--b2d-line-strong);
+  }
+  .ig .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--b2d-line);
+  }
+  .ig .bar .handle{
+    font-size: 16px; font-weight: 700; color: #fff;
+    letter-spacing: -0.005em;
+  }
+  .ig .bar .dots{ color: var(--fg-3); letter-spacing: 0.3em; }
+  .ig .slot{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 14px, transparent 14px 28px),
+      var(--b2d-deep-navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig .slot image-slot{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .ig .stats{
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--b2d-line);
+    background: rgba(255,255,255,0.02);
+  }
+  .ig .stats > div{
+    padding: 14px 6px;
+    text-align: center;
+    border-right: 1px solid var(--b2d-line);
+  }
+  .ig .stats > div:last-child{ border-right: none; }
+  .ig .stats b{
+    display: block;
+    font-size: 18px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .ig .stats span{
+    display: block; margin-top: 5px;
+    font-size: 9px; color: var(--fg-3);
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+
+  /* Right side · content */
+  .info{
+    padding: 26px 30px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+  }
+  .info .nm{
+    font-size: 22px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .info .niche{
+    font-size: 12px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .info .section{
+    margin-top: 4px;
+  }
+  .info .section .lbl{
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--b2d-cyan);
+    margin-bottom: 8px;
+  }
+  .info .section .lbl::before{
+    content: '';
+    display: inline-block;
+    width: 18px; height: 3px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(0,225,195,0.6);
+  }
+  .info ul{
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .info li{
+    font-size: 15px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    padding-left: 16px;
+    position: relative;
+  }
+  .info li::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--b2d-cyan);
+    box-shadow: 0 0 6px rgba(0,225,195,0.6);
+  }
+  .info li b{ color: #fff; font-weight: 700; }
+
+  .info .takeaway{
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,225,195,0.20);
+    font-size: 14px; color: #fff;
+    line-height: 1.5;
+  }
+  .info .takeaway b{ color: var(--b2d-cyan); font-weight: 800; }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .footer .left{
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--fg-2);
+  }
+  .footer .wm{ letter-spacing: -0.01em; }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; }
+  .footer .left .sep{ color: var(--fg-3); }
+  .footer .left .meta{ color: var(--fg-3); letter-spacing: 0.04em; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="Referências · Perfis que o cliente admira">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Referências · Perfis que o cliente admira</h1>
+      <div class="underline"></div>
+      <div class="sub">Profissionais de odontologia que servem de inspiração — e o que vamos trazer dessas referências para a clínica</div>
+    </div>
+
+    <div class="grid">
+
+      <!-- ===== REFERÊNCIA 1 ===== -->
+      <div class="ref">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">@referencia1</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide-ref-1"
+                        placeholder="Inserir screenshot do perfil da Referência 1"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>—</b><span>Seguidores</span></div>
+            <div><b>—</b><span>Posts</span></div>
+            <div><b>—</b><span>Engajamento</span></div>
+          </div>
+        </div>
+        <div class="info">
+          <div>
+            <div class="nm">Nome da Referência 1</div>
+            <div class="niche">Especialidade · Cidade</div>
+          </div>
+          <div class="section">
+            <div class="lbl">Pontos de referência do perfil</div>
+            <ul>
+              <li>Identidade visual <b>forte e consistente</b></li>
+              <li>Antes/depois com rosto completo do paciente</li>
+              <li>Conteúdo de autoridade explicando procedimentos</li>
+            </ul>
+          </div>
+          <div class="takeaway">
+            <b>→ Pra trazer:</b> padronização visual dos posts e produção de antes/depois com rosto completo.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REFERÊNCIA 2 ===== -->
+      <div class="ref">
+        <div class="ig">
+          <div class="bar">
+            <span class="handle">@referencia2</span>
+            <span class="dots">···</span>
+          </div>
+          <div class="slot">
+            <image-slot id="slide-ref-2"
+                        placeholder="Inserir screenshot do perfil da Referência 2"
+                        shape="rect"></image-slot>
+          </div>
+          <div class="stats">
+            <div><b>—</b><span>Seguidores</span></div>
+            <div><b>—</b><span>Posts</span></div>
+            <div><b>—</b><span>Engajamento</span></div>
+          </div>
+        </div>
+        <div class="info">
+          <div>
+            <div class="nm">Nome da Referência 2</div>
+            <div class="niche">Especialidade · Cidade</div>
+          </div>
+          <div class="section">
+            <div class="lbl">Pontos de referência do perfil</div>
+            <ul>
+              <li>Uso de <b>Reels</b> com depoimentos de pacientes</li>
+              <li>Bio com CTA claro pro WhatsApp</li>
+              <li>Destaques organizados por procedimento</li>
+            </ul>
+          </div>
+          <div class="takeaway">
+            <b>→ Pra trazer:</b> rotina de Reels com depoimentos e reorganização dos destaques estratégicos.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="left">
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span class="meta">Aceleradora comercial · 16 · Maio · 2026</span>
+      </div>
+      <div class="page">REFERÊNCIAS</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

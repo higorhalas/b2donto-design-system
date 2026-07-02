@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:200px}
+  .stage{display:flex; flex-direction:column; gap:14px; justify-content:center; height:100%}
+  .lbl{font-size:10px; color:var(--fg-3); letter-spacing:0.14em; text-transform:uppercase}
+  .row{display:flex; gap: 14px; align-items:center; flex-wrap:wrap}
+  .mark{
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display:flex; align-items:center; justify-content:center;
+    font-weight: 700; font-size: 20px;
+    background: var(--grad-card);
+    border: 1px solid var(--b2d-line);
+  }
+  .mark.cyan{color: var(--b2d-cyan); background: rgba(0,225,195,0.14); border-color: rgba(0,225,195,0.25)}
+  .mark.coral{color:#FF7090; background: rgba(255,112,144,0.14); border-color: rgba(255,112,144,0.25)}
+  .mark.num{
+    color: transparent; -webkit-text-stroke: 1.5px var(--b2d-cyan);
+    font-weight: 600;
+    background: transparent; border-color: var(--b2d-line);
+  }
+  .stack{display:flex; flex-direction:column; gap:2px}
+  .stack .nm{font-size:11px; color:#fff; font-weight:600}
+  .stack .desc{font-size:10px; color:var(--fg-3); letter-spacing:0.06em}
+</style></head><body>
+<div class="stage">
+  <div class="lbl">Iconography · não há sistema pictográfico — usamos marcas tipográficas</div>
+  <div class="row">
+    <div style="display:flex; align-items:center; gap:10px"><div class="mark cyan">✓</div><div class="stack"><div class="nm">Confirma · sucesso</div><div class="desc">cyan</div></div></div>
+    <div style="display:flex; align-items:center; gap:10px"><div class="mark coral">✕</div><div class="stack"><div class="nm">Falha · evite</div><div class="desc">coral</div></div></div>
+    <div style="display:flex; align-items:center; gap:10px"><div class="mark cyan" style="font-size:22px">→</div><div class="stack"><div class="nm">Direção</div><div class="desc">unicode</div></div></div>
+    <div style="display:flex; align-items:center; gap:10px"><div class="mark cyan" style="font-size:24px">↻</div><div class="stack"><div class="nm">Ciclo</div><div class="desc">unicode</div></div></div>
+    <div style="display:flex; align-items:center; gap:10px"><div class="mark num">1</div><div class="stack"><div class="nm">Step number</div><div class="desc">outline 1.5px</div></div></div>
+    <div style="display:flex; align-items:center; gap:10px"><div class="mark num">2</div><div class="stack"><div class="nm">Step number</div><div class="desc">outline 1.5px</div></div></div>
+  </div>
+</div>
+</body></html>

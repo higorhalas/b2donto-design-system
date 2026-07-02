@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:240px; padding:0}
+  .stage{display:grid; grid-template-columns:1fr 1fr 1fr; height:100%}
+  .tile{display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 20px; position:relative; gap:10px}
+  .tile.dark{background: var(--b2d-black-hole)}
+  .tile.navy{background: linear-gradient(135deg, #0A0E2E, #0F1A4F)}
+  .tile.light{background:#F4F5FA}
+  .tile img{height: 130px; width:auto; max-width:100%}
+  .tag{font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:var(--fg-3)}
+  .tile.light .tag{color: #6B7299}
+</style></head><body>
+<div class="stage">
+  <div class="tile dark"><img src="../assets/logos/b2donto-symbol-original.png" alt=""/><div class="tag">Gradient · ícone padrão</div></div>
+  <div class="tile navy"><img src="../assets/logos/b2donto-symbol-white.svg" alt=""/><div class="tag">Mono branco · sobre escuro</div></div>
+  <div class="tile light"><img src="../assets/logos/b2donto-symbol-navy.svg" alt=""/><div class="tag">Mono navy · sobre claro</div></div>
+</div>
+</body></html>

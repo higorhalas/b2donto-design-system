@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link rel="stylesheet" href="_base.css"><style>
+  body{height:220px}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .sw{
+    border-radius:14px; overflow:hidden;
+    background: var(--grad-card); border:1px solid var(--b2d-line);
+    padding: 14px 16px;
+  }
+  .ramp{
+    height: 80px; border-radius:10px; margin-bottom:12px;
+    display:flex;
+  }
+  .ramp > div{flex:1}
+  .lbl{font-size:10px; color:var(--fg-3); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:4px}
+  .nm{font-size:13px; font-weight:600; color:#fff}
+</style></head><body>
+<div class="stage">
+  <div class="grid">
+    <div class="sw">
+      <div class="ramp">
+        <div style="background:#050922"></div>
+        <div style="background:#0A0E2E"></div>
+        <div style="background:#0F1A4F"></div>
+        <div style="background:#1A2659"></div>
+      </div>
+      <div class="lbl">Surfaces · dark</div>
+      <div class="nm">Navy depth ramp</div>
+    </div>
+    <div class="sw">
+      <div class="ramp">
+        <div style="background:#FFFFFF"></div>
+        <div style="background:#E8EAF5"></div>
+        <div style="background:#9AA0C4"></div>
+        <div style="background:#6B7299"></div>
+      </div>
+      <div class="lbl">Type · on dark</div>
+      <div class="nm">Neutrals ramp</div>
+    </div>
+    <div class="sw">
+      <div class="ramp">
+        <div style="background:#00E1C3"></div>
+        <div style="background:#4A6CF7"></div>
+        <div style="background:#A713B9"></div>
+        <div style="background:#D87BF1"></div>
+      </div>
+      <div class="lbl">Accent · signature</div>
+      <div class="nm">Cyan → Purple</div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide Persona · Facetas/Lentes · v1</title>
+<link rel="icon" type="image/png" href="../../assets/logos/b2donto-symbol-original.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { background: var(--b2d-black-hole); margin: 0; }
+
+  deck-stage > section{
+    position: relative;
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(5,9,34,0.35), rgba(5,9,34,0.55)),
+      url('../../assets/backgrounds/bg-navy-1920x1080.jpg') center/cover no-repeat,
+      var(--b2d-deep-navy);
+  }
+
+  .topbar{
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--b2d-cyan);
+    z-index: 4;
+  }
+
+  /* Header */
+  .header{
+    position: absolute; left: 96px; top: 62px; right: 96px;
+    z-index: 2;
+  }
+  .header h1{
+    font-size: 44px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .header .underline{
+    width: 84px; height: 4px;
+    background: var(--b2d-cyan);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header .sub{
+    font-size: 17px; color: var(--fg-2); line-height: 1.5;
+    max-width: 1100px;
+  }
+
+  /* Spirograph background */
+  .spirograph{
+    position: absolute;
+    inset: 200px 0 80px 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0.45;
+    z-index: 1;
+  }
+  .spirograph svg{ width: 60%; height: 100%; max-height: 720px; }
+
+  /* Dotted curved connectors from hub to each card */
+  .connectors{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .connectors svg{ width: 100%; height: 100%; }
+  .connectors path{
+    stroke: rgba(0,225,195,0.55);
+    stroke-width: 1.3;
+    stroke-dasharray: 4 8;
+    fill: none;
+  }
+  .connectors .node{ fill: var(--b2d-cyan); }
+  .connectors .pulse{
+    fill: var(--b2d-cyan); opacity: 0.45;
+  }
+
+  /* Card columns now absolutely positioned in a circle around the hub */
+  .grid{
+    position: absolute;
+    left: 0; right: 0;
+    top: 220px; bottom: 80px;
+    z-index: 2;
+  }
+
+  /* Each card is individually positioned for a radial layout */
+  .card{
+    position: absolute;
+    width: 480px;
+    padding: 22px 30px;
+    background: linear-gradient(135deg, rgba(10,14,46,0.85), rgba(15,26,79,0.55));
+    border: 1.5px solid rgba(0,225,195,0.45);
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column;
+    box-shadow:
+      inset 0 0 24px rgba(0,225,195,0.07),
+      0 12px 30px -16px rgba(0,0,0,0.6);
+  }
+  .card.left{
+    border-radius: 18px 6px 6px 18px;
+    left: 96px;
+  }
+  .card.right{
+    border-radius: 6px 18px 18px 6px;
+    right: 96px;
+    text-align: right;
+  }
+  .card.c1{ top: 0;    left: 140px; }
+  .card.c2{ top: 0;    right: 140px; }
+  .card.c3{ top: 280px; left: 110px; }
+  .card.c4{ top: 280px; right: 110px; }
+  .card.c5{ top: 560px; left: 140px; }
+  .card.c6{ top: 560px; right: 140px; }
+
+  /* Number badge — sits on the inner edge of the card, on the connector line */
+  .badge{
+    position: absolute;
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 80%);
+    border: 2px solid var(--b2d-cyan);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--b2d-cyan);
+    font-size: 40px; font-weight: 800;
+    line-height: 1;
+    box-shadow:
+      0 0 36px rgba(0,225,195,0.6),
+      inset 0 0 14px rgba(0,225,195,0.22);
+    z-index: 5;
+  }
+  .card.left .badge{
+    right: -46px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .card.right .badge{
+    left: -46px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .card .h{
+    display: flex; align-items: center;
+    margin-bottom: 8px;
+  }
+  .card .ttl{
+    font-size: 30px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    flex: 1;
+  }
+  .card.right .ttl{ text-align: right; }
+  .card ul{
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card li{
+    font-size: 19px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    padding-left: 18px;
+    position: relative;
+  }
+  .card li::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--b2d-cyan);
+    box-shadow: 0 0 6px rgba(0,225,195,0.7);
+  }
+  .card.right li{
+    padding-left: 0;
+    padding-right: 18px;
+  }
+  .card.right li::before{
+    left: auto; right: 0;
+  }
+  .card li b{ color: #fff; font-weight: 700; }
+
+  /* Center (avatar) absolutely positioned in middle of grid */
+  .center{
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+    z-index: 3;
+  }
+
+  /* Center column */
+  .center{
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+  }
+  .center .avatar{
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0A0E2E 0%, #050922 75%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      0 0 0 1px rgba(0,225,195,0.55),
+      0 0 70px rgba(0,225,195,0.45),
+      inset 0 0 30px rgba(0,225,195,0.12);
+    position: relative;
+  }
+  .center .avatar::before{
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,225,195,0.35);
+    pointer-events: none;
+  }
+  .center .avatar svg{ width: 124px; height: 124px; }
+  .center .name{
+    text-align: center;
+  }
+  .center .name .who{
+    font-size: 22px; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .center .name .meta{
+    font-size: 11px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .center .ticket{
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0,225,195,0.10);
+    border: 1px solid rgba(0,225,195,0.35);
+    font-size: 12px; font-weight: 700;
+    color: var(--b2d-cyan);
+    letter-spacing: 0.04em;
+  }
+
+  /* Footer */
+  .footer{
+    position: absolute;
+    left: 96px; right: 96px; bottom: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-2);
+    z-index: 3;
+  }
+  .footer .wm .b2{ font-weight: 800; color: #fff; }
+  .footer .wm .donto{ font-weight: 300; color: #fff; }
+  .footer .sep{ color: var(--fg-2); padding: 0 8px; }
+  .footer .pipe{ color: var(--fg-3); padding: 0 12px; }
+  .footer .page{
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--fg-3);
+  }
+</style>
+</head>
+<body>
+<deck-stage scaffold-color="#050922">
+
+  <section class="slide" data-screen-label="Persona A · Lentes">
+    <div class="topbar"></div>
+
+    <div class="header">
+      <h1>Persona · A quem vamos anunciar</h1>
+      <div class="underline"></div>
+      <div class="sub">Mapa de empatia da paciente ideal — o que ela pensa, ouve, vê, faz e diz no caminho até decidir</div>
+    </div>
+
+    <!-- Spirograph background -->
+    <div class="spirograph">
+      <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="rgba(74,108,247,0.40)" stroke-width="0.28">
+          <ellipse cx="0" cy="0" rx="85" ry="35"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(15)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(30)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(45)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(60)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(75)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(90)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(105)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(120)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(135)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(150)"/>
+          <ellipse cx="0" cy="0" rx="85" ry="35" transform="rotate(165)"/>
+        </g>
+        <g fill="none" stroke="rgba(0,225,195,0.28)" stroke-width="0.22">
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(7)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(22)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(37)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(52)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(67)"/>
+          <ellipse cx="0" cy="0" rx="75" ry="25" transform="rotate(82)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Curved dotted connectors -->
+    <div class="connectors">
+      <svg viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <!-- left side · lines end at hub-facing edge of badges -->
+        <path d="M 666 296 Q 800 410, 960 540"/>
+        <path d="M 636 580 Q 800 558, 960 540"/>
+        <path d="M 666 858 Q 800 680, 960 540"/>
+        <!-- right side · lines end at hub-facing edge of badges -->
+        <path d="M 1254 296 Q 1120 410, 960 540"/>
+        <path d="M 1284 580 Q 1120 558, 960 540"/>
+        <path d="M 1254 858 Q 1120 680, 960 540"/>
+      </svg>
+    </div>
+
+    <div class="grid">
+
+      <!-- 6 cards arranged radially around the hub -->
+      <div class="card left c1">
+        <div class="badge">1</div>
+        <div class="h"><div class="ttl">Quem é ela</div></div>
+        <ul>
+          <li>Designer freelancer, 32 anos, 1 filho</li>
+          <li>Renda <b>R$ 8-12 k/mês</b></li>
+          <li>Vida ativa nas redes sociais</li>
+        </ul>
+      </div>
+
+      <div class="card right c2">
+        <div class="badge">2</div>
+        <div class="h"><div class="ttl">O que ela precisa</div></div>
+        <ul>
+          <li>Melhorar o sorriso para fotos e eventos</li>
+          <li>Harmonia estética <b>sem ser invasiva</b></li>
+          <li>Resultado discreto que ninguém perceba ser feito</li>
+        </ul>
+      </div>
+
+      <div class="card left c3">
+        <div class="badge">3</div>
+        <div class="h"><div class="ttl">O que ela vê & ouve</div></div>
+        <ul>
+          <li>Influencers com lentes salvando o sorriso</li>
+          <li>Reels de antes/depois no Instagram</li>
+          <li>Amigas comentando sobre quem fez</li>
+        </ul>
+      </div>
+
+      <div class="card right c4">
+        <div class="badge">4</div>
+        <div class="h"><div class="ttl">Dores & medos</div></div>
+        <ul>
+          <li>Medo de ficar com sorriso <b>fake</b></li>
+          <li>Receio da dor durante o procedimento</li>
+          <li>Perder a naturalidade do sorriso atual</li>
+        </ul>
+      </div>
+
+      <div class="card left c5">
+        <div class="badge">5</div>
+        <div class="h"><div class="ttl">O que ela faz</div></div>
+        <ul>
+          <li>Salva referências no Instagram por meses</li>
+          <li>Compara <b>antes/depois</b> de várias clínicas</li>
+          <li>Prefere agendar pelo WhatsApp</li>
+        </ul>
+      </div>
+
+      <div class="card right c6">
+        <div class="badge">6</div>
+        <div class="h"><div class="ttl">O que ela diz</div></div>
+        <ul>
+          <li>"Quero algo bem <b>discreto e natural</b>"</li>
+          <li>"Vi tantas lentes ruins por aí"</li>
+          <li>"Tem que ficar perfeito nas fotos"</li>
+        </ul>
+      </div>
+
+      <!-- Center column -->
+      <div class="center">
+        <div class="avatar">
+          <svg viewBox="0 0 140 140" fill="none">
+            <circle cx="70" cy="50" r="28" stroke="var(--b2d-cyan)" stroke-width="3.5" fill="none"/>
+            <path d="M 16 124 C 16 94, 40 80, 70 80 C 100 80, 124 94, 124 124"
+                  stroke="var(--b2d-cyan)" stroke-width="3.5"
+                  fill="none" stroke-linecap="round"/>
+            <path d="M 82 32 Q 90 40, 88 56"
+                  stroke="var(--b2d-cyan)" stroke-width="2.5"
+                  fill="none" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+        </div>
+        <div class="name">
+          <div class="who">Mariana, 32</div>
+          <div class="meta">Designer · Curitiba</div>
+        </div>
+        <div class="ticket">Persona A · Lentes · Ticket R$ 3-8k</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div>
+        <span class="wm"><span class="b2">B2</span><span class="donto">donto</span></span>
+        <span class="sep">·</span>
+        <span>Aceleradora comercial</span>
+        <span class="pipe">|</span>
+        <span>Maio · 2026</span>
+      </div>
+      <div class="page">PERSONA A · LENTES</div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>
